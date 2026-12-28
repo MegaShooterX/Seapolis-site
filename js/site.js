@@ -1,187 +1,210 @@
-/* The page: it opens the mini city and moves each of the pieces of the game that are shown in it. */
+/* What moves on the page: the films that play while they are seen, those that the visitor moves by hand, the steps that go along with them, the eras and the charts. */
 (function () {
-'use strict';
-const X = window.SITE, $ = (s, r) => (r || document).querySelector(s), $$ = (s, r) => [...(r || document).querySelectorAll(s)];
-const t = (k, ...a) => (X.t[k] || k).replace(/\{(\d)\}/g, (m, n) => a[n] === undefined ? m : a[n]);
-const num = n => Math.round(n).toLocaleString(X.lang), money = n => (n < 0 ? '−' : '') + '$' + num(Math.abs(n));
-const rnd = a => a[Math.random() * a.length | 0], on = (e, w, f, o) => e && e.addEventListener(w, f, o);
-const only = (list, i) => list.forEach((e, n) => e.classList.toggle('is-on', n === i));
-const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const press = (list, i) => { only(list, i); list.forEach((b, n) => b.setAttribute('aria-pressed', n === i)); };
+  "use strict";
+  var S = window.SITE, $ = function (q, el) { return (el || document).querySelector(q); }, $$ = function (q, el) { return Array.prototype.slice.call((el || document).querySelectorAll(q)); };
+  var still = matchMedia("(prefers-reduced-motion: reduce)").matches, small = innerWidth * Math.min(devicePixelRatio || 1, 2) < 1000 || (navigator.connection || {}).saveData;
+  var clamp = function (v, a, b) { return Math.max(a, Math.min(b, v)); };
+  function address(name, whole) { return S.base + "film/" + (S.own.indexOf(name) >= 0 ? S.own_dir : "") + name + (small && !whole && name !== "hero" ? "-s" : "") + ".mp4"; }
 
-// ---- the head of the page and the languages
-const head = () => document.body.classList.toggle('scrolled', scrollY > innerHeight * .55); on(window, 'scroll', head, { passive: true }); head();
-const nav = $('#top nav'), menu = $('.menu-open');
-on(menu, 'click', () => menu.setAttribute('aria-expanded', nav.classList.toggle('is-open')));
-$$('#top nav a').forEach(a => on(a, 'click', () => nav.classList.remove('is-open')));
-on(document, 'click', e => { $$('details.lang[open]').forEach(d => { if (!d.contains(e.target)) d.open = false; }); if (!e.target.closest('#top')) nav.classList.remove('is-open'); });
-$$('.lang a').forEach(a => on(a, 'click', () => { try { localStorage.setItem('seapolis-lang', a.lang); } catch (e) { } if (location.hash) a.href = a.href.split('#')[0] + location.hash; }));
-
-// ---- the pictures of a frame come when somebody gets near
-const soon = new IntersectionObserver(l => l.forEach(e => { if (e.isIntersecting) { $$('img[loading=lazy]', e.target).forEach(i => { i.loading = 'eager'; }); soon.unobserve(e.target); } }), { rootMargin: '500px' });
-$$('.stage').forEach(s => soon.observe(s));
-
-// ---- eras
-(() => {
-  const s = $('#eras'), pics = $$('.stage img', s), [where, when] = $$('.tabs', s).map(d => $$('button', d)), bar = $('input', s), what = $$('.lines span', s); let a = 0, b = 0, touched = false;
-  const show = () => { only(pics, a * 4 + b); press(where, a); press(when, b); only(what, b); bar.value = b; bar.setAttribute('aria-valuetext', t('era.' + b)); };
-  where.forEach((x, i) => on(x, 'click', () => { a = i; touched = true; show(); })); when.forEach((x, i) => on(x, 'click', () => { b = i; touched = true; show(); })); on(bar, 'input', () => { b = +bar.value; touched = true; show(); });
-  // it moves by itself until somebody touches it
-  let timer = 0; new IntersectionObserver(l => { clearInterval(timer); if (l[0].isIntersecting && !touched && !calm) timer = setInterval(() => { if (touched) return clearInterval(timer); b = (b + 1) % 4; show(); }, 2600); }, { threshold: .4 }).observe(s); show();
-})();
-
-// ---- works
-(() => {
-  const s = $('#grow'), pics = $$('.stage img', s), tabs = $$('.tabs button', s), bar = $('input', s); let a = 0;
-  const show = () => { only(pics, a * 4 + +bar.value - 1); press(tabs, a); };
-  tabs.forEach((x, i) => on(x, 'click', () => { a = i; bar.value = 1; show(); })); on(bar, 'input', show); show();
-  // a hand that pulls it once, so that one sees what it does
-  if (!calm) new IntersectionObserver((l, o) => { if (!l[0].isIntersecting) return; o.disconnect(); let n = 1, stop = false; on(bar, 'pointerdown', () => { stop = true; }); const go = setInterval(() => { if (stop || ++n > 4) return clearInterval(go); bar.value = n; show(); }, 800); }, { threshold: .55 }).observe(s);
-})();
-
-// ---- one click
-(() => {
-  const s = $('#build'), pics = $$('.stage img', s), tabs = $$('.tabs button', s), what = $$('.copy .lines span', s), steps = $$('.work .lines span', s), go = $('.swap', s), first = [0, 4, 6, 8]; let a = 0, b = 0, timer = 0;
-  const show = () => { only(pics, first[a] + b); press(tabs, a); only(what, a); only(steps, a ? b * 3 : b); go.classList.toggle('is-on', b > 0); };
-  tabs.forEach((x, i) => on(x, 'click', () => { clearInterval(timer); a = i; b = 0; show(); }));
-  on(go, 'click', () => { clearInterval(timer); if (b) { b = 0; return show(); } b = 1; show(); if (!a) timer = setInterval(() => { b++; show(); if (b === 3) clearInterval(timer); }, 1500); }); show();
-})();
-
-// ---- people
-(() => {
-  const s = $('#people'), out = $('.speech output', s), all = Object.keys(X.t).filter(k => k.startsWith('say.') && k !== 'say.streets'); let last = '';
-  const say = () => { let k; do k = rnd(all); while (k === last); last = k; out.textContent = line(k, 'Seapolis'); }; on($('.talk button', s), 'click', say); say();
-  const d = $('.day', s), pics = $$('.stage img', d), [where, when] = $$('.tabs', d).map(x => $$('button', x)); let a = 0, b = 0; const show = () => { only(pics, a * 3 + b); press(where, a); press(when, b); };
-  where.forEach((x, i) => on(x, 'click', () => { a = i; show(); })); when.forEach((x, i) => on(x, 'click', () => { b = i; show(); })); show();
-})();
-function line(k, city) { return t(k, rnd(t('say.streets').split('|')), '', city); }
-
-// ---- the strip that is dragged
-$$('.strip').forEach(s => {
-  let x = 0, was = 0, down = false, moved = false;
-  on(s, 'pointerdown', e => { if (e.pointerType !== 'mouse' || e.button) return; down = true; moved = false; x = e.clientX; was = s.scrollLeft; });
-  on(window, 'pointermove', e => { if (!down) return; if (!moved && Math.abs(e.clientX - x) < 6) return; moved = true; s.style.scrollSnapType = 'none'; s.style.cursor = 'grabbing'; s.scrollLeft = was - (e.clientX - x); });
-  on(window, 'pointerup', () => { if (!down) return; down = false; s.style.scrollSnapType = ''; s.style.cursor = ''; });
-  on(s, 'click', e => { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
-  on(s, 'keydown', e => { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); s.scrollBy({ left: (e.key === 'ArrowRight' ? 1 : -1) * s.clientWidth * .5, behavior: calm ? 'auto' : 'smooth' }); } });
-});
-
-// ---- the buildings
-(() => {
-  const s = $('#services'), wall = $('.wall', s), tabs = $$('.tabs button', s), box = $('.detail', s), cards = $$('button', wall);
-  const show = c => { cards.forEach(x => x.classList.toggle('is-on', x === c)); if (!c) return box.classList.remove('is-open'); const k = c.dataset.building, [cost, month, jobs] = X.cards[k], out = $$('output', box); $('img', box).src = $('img', c).src; $('h3', box).textContent = t('card.' + k); out[0].textContent = money(cost); out[1].textContent = money(month); out[2].textContent = num(jobs); box.classList.add('is-open');
-    // it opens under the row of the one that was touched
-    const seen = cards.filter(x => !x.hidden), per = getComputedStyle(wall).gridTemplateColumns.split(' ').length, i = seen.indexOf(c), end = seen[Math.min(seen.length - 1, (Math.floor(i / per) + 1) * per - 1)]; end.after(box); };
-  cards.forEach(c => on(c, 'click', () => show(c.classList.contains('is-on') ? null : c)));
-  tabs.forEach((b, i) => on(b, 'click', () => { press(tabs, i); show(null); cards.forEach(c => { c.hidden = i && c.dataset.area !== b.dataset.key.split('.')[1]; }); })); press(tabs, 0);
-})();
-
-// ---- fire
-(() => {
-  const s = $('#fire'), pics = $$('.stage img', s), text = $$('.lines span', s), go = $('.swap', s); let b = 0, timer = 0; const show = () => { only(pics, b); only(text, b); };
-  on(go, 'click', () => { clearInterval(timer); if (go.classList.toggle('is-on')) { b = 1; show(); timer = setInterval(() => { b++; show(); if (b === 5) clearInterval(timer); }, 2300); } else { b = 0; show(); } }); show();
-})();
-
-// ---- mayor for a minute: the decisions of the game, with what each of them does to the cash and to the mood
-(() => {
-  const s = $('#mayor'), h = $('h3', s), box = $('.answers', s), res = $('[data-result]', s), [cash, mood] = $$('.stats output', s), go = $('.swap', s), end = $$('.ending span', s), note = $('.letter p', s);
-  const E = { festival: { pay: [-60, 9], allow: [0, 3], refuse: [0, -5] }, storm: { repair: [-120, 9], half: [-55, 1], nothing: [0, -13] }, heritage: { protect: [-20, 6], build: [70, -7] }, film: { close: [90, -6], share: [35, 2], refuse: [0, 0] }, newcomers: { welcome: [-45, 7], usual: [10, 1] }, mall: { allow: [85, -5], protect: [0, 5] }, oil: { clean: [-95, 8], volunteers: [-10, -3] }, heat: { ask: [0, -2], enjoy: [-40, 4] }, cruise: { pier: [-90, 4], boats: [20, 2], refuse: [0, -1] }, champions: { parade: [-25, 7], thanks: [0, -2] } };
-  let list = [], n = 0, c = 0, m = 0, open = true;
-  const stats = () => { cash.textContent = money(c * 1000); mood.textContent = m + '%'; cash.classList.toggle('negative', c < 0); mood.classList.toggle('negative', m < 50); };
-  const ask = () => {
-    const e = list[n]; open = true; res.textContent = t('mayor.day', n + 1, list.length); h.textContent = t('event.' + e); let p = $('.body', s); if (!p) { p = document.createElement('div'); p.className = 'body'; h.after(p); } p.textContent = t('event.' + e + '.body', 'Seapolis'); box.textContent = '';
-    for (const k in E[e]) { const b = document.createElement('button'); b.textContent = t('event.' + e + '.' + k); on(b, 'click', () => { if (!open) return; open = false; const [x, y] = E[e][k]; c += x; m = Math.max(3, Math.min(97, m + y)); stats(); $$('button', box).forEach(q => { q.classList.toggle('is-on', q === b); q.classList.toggle('is-off', q !== b); q.disabled = q !== b; }); res.textContent = t('mayor.cash') + ' ' + (x > 0 ? '+' : '') + money(x * 1000) + '   ' + t('mayor.mood') + ' ' + (y > 0 ? '+' : y < 0 ? '−' : '') + Math.abs(y) + '%'; go.disabled = false; }); box.append(b); }
-    go.disabled = true;
-  };
-  const begin = () => { list = Object.keys(E).sort(() => Math.random() - .5).slice(0, 6); n = 0; c = 150; m = 55; s.classList.remove('is-done'); stats(); ask(); };
-  on(go, 'click', () => { if (s.classList.contains('is-done')) return begin(); if (c < 0 || ++n >= list.length) { s.classList.add('is-done'); only(end, c < 0 ? 2 : m >= 50 ? 0 : 1); return; } ask(); }); begin();
-})();
-
-// ---- the mini city
-(() => {
-  const s = $('#play'), board = $('.board', s), canvas = $('#city'), start = $('.start', s), [bName, bYear, bPeople, bCash, bMood] = [$('.hud input', s), ...$$('.hud > span', s)], bars = $$('meter', s), goal = $('.goal', s), hint = $('.hint', s), toast = $('.toast', s), ask = $('.confirm', s), tray = $('.tray', s), card = $('.building', s), talk = $('.speech', s);
-  const tools = Object.fromEntries($$('.tools button', s).map(b => [b.dataset.tool, b])), side = Object.fromEntries($$('.side button', s).map(b => [b.dataset.tool, b]));
-  const names = ['Souza', 'Oliveira', 'Santos', 'Lima', 'Ferreira', 'Costa', 'Rossi', 'Tanaka', 'Nunes', 'Moreira', 'Castro', 'Almeida', 'Garcia', 'Schmidt', 'Haddad', 'Barros', 'Mendes', 'Ribeiro'], family = b => names[b.id % names.length];
-  let C = null, told = 0, demand = null, lacks = [], teller = null, tellAt = 0, sound = null, live = false, laid = false;
-  const tell = x => { toast.textContent = x; toast.classList.add('is-open'); clearTimeout(told); told = setTimeout(() => toast.classList.remove('is-open'), 2600); };
-  const set = (e, x) => { const o = $('output', e); if (o.textContent !== x) o.textContent = x; };
-  function bar() {
-    const q = C.state; if (document.activeElement !== bName && bName.value !== q.name) bName.value = q.name; bYear.textContent = C.year(); set(bPeople, num(q.people)); set(bCash, money(q.cash)); set(bMood, Math.round(q.mood) + '%'); $('output', bCash).classList.toggle('negative', q.cash < 0);
-    if (demand) ['homes', 'shops', 'work'].forEach((k, i) => { bars[i].value = demand[k] * 100; });
-    const e = q.era; goal.firstChild.textContent = e > 2 ? (q.done ? t('play.goal.end') : t('era.3')) : t(e === 2 ? 'play.goal.school' : 'play.goal', num(C.LIM[e])); $('progress', goal).value = e > 2 ? (q.done ? 100 : Math.min(100, q.people / 60)) : Math.min(100, q.people / C.LIM[e] * 100);
-    const has = k => C.builds.some(b => b.kind === k), text = C.visitor ? t('play.visitor', q.name) : C.streets < 3 ? t('play.hint.street') : !has('homes') ? t('play.hint.homes') : !has('shops') ? t('play.hint.shops') : !has('work') ? t('play.hint.work') : lacks.length ? t('play.hint.services', lacks.map(k => t('need.' + k)).join(', ')) : t('play.hint.grow'); if (hint.textContent !== text) hint.textContent = text;
-    $$('button', tray).forEach(b => { const r = C.KINDS[b.dataset.building]; b.classList.toggle('is-off', (r.from || 0) > e || r.cost > q.cash); });
+  // ---- the films
+  var films = [];
+  function Film(el) {
+    var f = { el: el, name: el.dataset.film, hand: el.classList.contains("hand"), seen: false, stopped: still, video: null, at: 0 };
+    f.load = function () {
+      if (f.video) return f.video;
+      var v = f.video = document.createElement("video");
+      v.muted = true; v.loop = !f.hand; v.playsInline = true; v.setAttribute("playsinline", ""); v.setAttribute("aria-hidden", "true");
+      v.preload = f.hand ? "auto" : "metadata"; v.disableRemotePlayback = true;
+      v.style.opacity = 0;
+      v.addEventListener("loadeddata", function () { v.style.opacity = 1; });
+      v.src = address(f.name);
+      el.insertBefore(v, el.querySelector("img").nextSibling);
+      return v;
+    };
+    f.go = function () { if (f.stopped || !f.seen || !f.shown()) return; if (f.hand) { f.load(); f.auto = true; el.classList.add("is-playing"); tell(); return; } var p = f.load().play(); if (p) p.catch(function () { }); el.classList.add("is-playing"); tell(); };
+    f.halt = function () { f.auto = false; if (f.video && !f.hand) f.video.pause(); el.classList.remove("is-playing"); tell(); };
+    f.shown = function () { return el.offsetParent !== null && getComputedStyle(el).visibility !== "hidden"; };
+    var toggle = $(".film-toggle", el), large = $(".film-large", el);
+    function tell() { if (toggle) toggle.setAttribute("aria-label", S.t[el.classList.contains("is-playing") ? "video.pause" : "video.play"]); }
+    if (toggle) toggle.addEventListener("click", function (e) { e.stopPropagation(); f.stopped = el.classList.contains("is-playing"); if (f.stopped) f.halt(); else f.go(); });
+    if (large) large.addEventListener("click", function (e) { e.stopPropagation(); theatre(f); });
+    el.film = f; films.push(f);
+    return f;
   }
-  function pick(k) {
-    if (C.visitor && k !== 'hand') return start.classList.add('is-open');
-    const real = k === 'hand' ? 'look' : k; tray.classList.toggle('is-open', k === 'services' && !tray.classList.contains('is-open')); if (k === 'services') { for (const n in tools) tools[n].classList.toggle('is-on', n === k); if (!C.SERVICES.includes(C.tool)) C.tool = 'look'; return; }
-    if (k === 'fill') { C.tool = 'look'; const p = C.fill(); for (const n in tools) tools[n].classList.toggle('is-on', n === 'hand'); if (!p) tell(t(C.streets ? 'play.no.room' : 'play.fill.none')); return; }
-    C.tool = real; for (const n in tools) { tools[n].classList.toggle('is-on', n === k); tools[n].setAttribute('aria-pressed', n === k); } $$('button', tray).forEach(b => b.classList.remove('is-on'));
+  $$(".film[data-film]").forEach(Film);
+  if ("IntersectionObserver" in window) {
+    var near = new IntersectionObserver(function (all) { all.forEach(function (e) { if (e.isIntersecting && e.target.film.hand) e.target.film.load(); }); }, { rootMargin: "60% 0px" });
+    var seen = new IntersectionObserver(function (all) { all.forEach(function (e) { var f = e.target.film; f.seen = e.isIntersecting && e.intersectionRatio > .2; if (f.seen) f.go(); else f.halt(); }); }, { threshold: [0, .21, .5] });
+    films.forEach(function (f) { seen.observe(f.el); if (f.hand) near.observe(f.el); });
   }
-  function open(b) {
-    card.classList.toggle('is-open', !!b); if (!b) return; const homes = b.kind === 'homes', [up, keep, off] = $$('button', card);
-    $('h3', card).textContent = homes || b.kind === 'shops' || b.kind === 'work' ? t('play.' + b.kind) + ' · ' + t('era.' + b.age) : t('card.' + b.kind); $('p', card).textContent = homes ? t('play.lives', num(b.folk)) : b.kind === 'shops' || b.kind === 'work' ? t('play.jobs', num(C.jobs(b))) : t('play.serves');
-    up.hidden = b.level >= C.tops(b); up.textContent = t('play.floor') + ' ' + money(C.upCost(b)); keep.hidden = !homes && b.kind !== 'shops' && b.kind !== 'work'; keep.textContent = t(b.kept ? 'play.kept' : 'play.keep'); keep.classList.toggle('is-on', b.kept); off.hidden = false; [up, keep, off].forEach(x => { if (C.visitor) x.hidden = true; });
+  document.addEventListener("visibilitychange", function () { films.forEach(function (f) { if (document.hidden) f.halt(); else f.go(); }); });
+
+  var dialog = $(".theatre"), back;
+  function theatre(f) {
+    if (!dialog || !dialog.showModal) return;
+    var v = document.createElement("video"), says = $("#caption", dialog), from = $("figcaption h2", f.el) || $("figcaption", f.el);
+    v.muted = v.loop = v.controls = v.playsInline = true;
+    v.src = address(f.name, true);
+    if (f.video) v.currentTime = f.video.currentTime;
+    $(".screen", dialog).replaceChildren(v);
+    says.textContent = f.el.closest("#hero") ? S.t["hero.phrase"] : from.textContent.trim() || (f.el.closest("section").querySelector("h2") || from).textContent.trim();
+    back = f.el;
+    films.forEach(function (o) { o.halt(); });
+    dialog.showModal();
+    var p = v.play(); if (p) p.catch(function () { });
   }
-  function speak() {
-    // somebody says something, from the house where it happens
-    const list = C.builds.filter(b => b.t >= 1 && (b.kind !== 'homes' || b.folk > 1)); if (!list.length || card.classList.contains('is-open') || C.plan) return; const e = C.state.era, have = k => C.builds.some(b => b.kind === k);
-    let k = []; const add = (...x) => k.push(...x.filter(q => X.t['say.' + q])); if (lacks.includes('school')) add('school.2'); if (lacks.includes('water')) add('dry.0'); if (lacks.includes('power')) add('dark.1'); if (lacks.includes('health')) add('doctor.2'); if (lacks.includes('work')) add('jobless.0'); if (lacks.includes('fun')) add('parks.0');
-    if (!k.length || Math.random() < .4) { add('hello.1', 'hello.4', 'hello.7', 'love.0', 'love.2', ['age.old.0', 'age.modern.3', 'age.today.0', 'age.future.0'][e]); if (e > 0) add('jam.1', 'tourists.0', 'bus.0'); add(...(C.dark ? ['night.0', 'night.3'] : ['morning.1', 'kiosk.1', 'sunset.0', 'works.2'])); for (const [x, y] of [['ferriswheel', 'ferriswheel.0'], ['lighthouse', 'lighthouse.0'], ['surfschool', 'surfschool.1'], ['market', 'market.0'], ['park', 'green.1']]) if (have(x)) add(y); if (C.builds.some(b => b.kept)) add('heritage.0'); }
-    teller = rnd(list); $('output', talk).textContent = line('say.' + rnd(k), C.state.name); talk.classList.add('is-open'); follow(); setTimeout(() => { talk.classList.remove('is-open'); teller = null; }, 6500);
+  if (dialog) {
+    dialog.addEventListener("click", function (e) { if (e.target === dialog) dialog.close(); });
+    dialog.addEventListener("close", function () { $(".screen", dialog).replaceChildren(); films.forEach(function (o) { o.go(); }); });
   }
-  function follow() { if (!teller) return; const [x, y] = C.where(teller), w = board.clientWidth, h = board.clientHeight, W = talk.offsetWidth, H = talk.offsetHeight; if (x < 0 || x > w || y > h - 60) { talk.classList.remove('is-open'); teller = null; return; } talk.style.left = Math.max(6, Math.min(w - W - 52, x - W * .12)) + 'px'; talk.style.top = Math.max(100, Math.min(h - H - 150, y - H - 12)) + 'px'; talk.style.transform = 'none'; }
-  function hear(what, x) {
-    if (what === 'frame') { follow(); return; }
-    if (what === 'month') { demand = x.demand; lacks = x.needs; if (live) { bar(); if (card.classList.contains('is-open') && C.chosen) open(C.chosen); } if (live && ++tellAt % 6 === 3) speak(); }
-    if (!live) return;
-    if (what === 'no') { tell(t('play.no.' + x)); note(180, .08); }
-    if (what === 'built' || what === 'laid') { note(what === 'laid' ? 330 : 520, .05); bar(); if (what === 'laid' && x > 2 && !laid) { laid = true; pick('homes'); } }
-    if (what === 'removed') { note(140, .1); bar(); }
-    if (what === 'grew') { note(660, .06); if (x.folk > 1) tell(t('play.grew', family(x))); }
-    if (what === 'moved') tell(t('play.moved', family(x)));
-    if (what === 'era') { tell(t('era.' + x) + ' · ' + t('era.' + x + '.what')); [523, 659, 784].forEach((f, i) => setTimeout(() => note(f, .14), i * 130)); }
-    if (what === 'done') tell(t('play.goal.end')); if (what === 'chosen') open(x);
-    if (what === 'plan') { ask.classList.toggle('is-open', !!x); if (x) { ask.firstChild.textContent = t('play.fill.ask', num(x.list.length), money(x.cost)); talk.classList.remove('is-open'); } }
+
+  // ---- moved by hand: goes by itself until somebody touches it
+  films.filter(function (f) { return f.hand; }).forEach(function (f) {
+    var bar = $(".scrub", f.el), t = bar.value / 1000, want = t, held = false, last = 0, way = 1, x0, t0, upright = f.name === "tower";
+    function show() { bar.value = Math.round(t * 1000); f.el.style.setProperty("--at", t); }
+    function mine() { f.stopped = true; f.halt(); }
+    (function frame(now) {
+      requestAnimationFrame(frame);
+      var dt = Math.min(.05, ((now || 0) - last) / 1000); last = now || 0;
+      if (!f.seen || !f.video || !f.video.duration) return;
+      if (f.auto) { want += way * dt / (f.video.duration * 1.1); if (want >= 1 || want <= 0) { way = -way; want = clamp(want, 0, 1); } }
+      if (Math.abs(want - t) > .0004) { t += (want - t) * (f.auto ? 1 : Math.min(1, dt * 14)); show(); }
+      var to = t * (f.video.duration - .05);
+      if (!f.video.seeking && Math.abs(f.video.currentTime - to) > .02) f.video.currentTime = to;
+    })();
+    bar.addEventListener("input", function () { mine(); want = bar.value / 1000; });
+    f.el.addEventListener("pointerdown", function (e) { if (e.target.closest("button,input,a")) return; held = true; mine(); x0 = upright ? -e.clientY : e.clientX; t0 = want = t; f.load(); });
+    addEventListener("pointermove", function (e) { if (held) want = clamp(t0 + ((upright ? -e.clientY : e.clientX) - x0) / ((upright ? f.el.clientHeight : f.el.clientWidth) * .8), 0, 1); });
+    ["pointerup", "pointercancel"].forEach(function (n) { addEventListener(n, function () { held = false; }); });
+  });
+
+  // ---- one of a group
+  function group(buttons, pick) {
+    buttons.forEach(function (b, i) { b.addEventListener("click", function () { choose(i); pick(i, b); }); });
+    function choose(i) { buttons.forEach(function (b, k) { b.classList.toggle("is-on", k === i); b.setAttribute(b.getAttribute("role") === "tab" ? "aria-selected" : "aria-pressed", k === i); }); }
+    return choose;
   }
-  // the sea is made here; the song is one of the game
-  function note(f, long) { if (!sound || !sound.on) return; const a = sound.a, o = a.createOscillator(), g = a.createGain(); o.type = 'triangle'; o.frequency.value = f; g.gain.setValueAtTime(.12, a.currentTime); g.gain.exponentialRampToValueAtTime(.001, a.currentTime + long + .12); o.connect(g).connect(a.destination); o.start(); o.stop(a.currentTime + long + .15); }
-  function noise() {
-    if (!sound) {
-      const a = new (window.AudioContext || window.webkitAudioContext)(), b = a.createBuffer(1, a.sampleRate * 4, a.sampleRate), d = b.getChannelData(0); let w = 0; for (let i = 0; i < d.length; i++) { w = w * .985 + (Math.random() * 2 - 1) * .06; d[i] = w; }
-      const n = a.createBufferSource(), f = a.createBiquadFilter(), g = a.createGain(), l = a.createOscillator(), lg = a.createGain(); n.buffer = b; n.loop = true; f.type = 'lowpass'; f.frequency.value = 900; g.gain.value = .5; l.frequency.value = .11; lg.gain.value = .32; l.connect(lg).connect(g.gain); n.connect(f).connect(g).connect(a.destination); n.start(); l.start();
-      const m = new Audio(X.base + 'city/boardwalk.m4a'); m.loop = true; m.volume = .45; sound = { a, m, on: false };
+  function wake(el) { $$(".film", el).forEach(function (x) { if (x.film) setTimeout(function () { x.film.go(); }, 30); }); }
+  function rest(el) { $$(".film", el).forEach(function (x) { if (x.film) x.film.halt(); }); }
+
+  // ---- how one plays: each step has its part of the film
+  var play = $("#play");
+  if (play) {
+    var panels = $$(".panel", play), tabs = $$("button[data-tab]", play);
+    group(tabs, function (i, b) { panels.forEach(function (p) { var on = p.dataset.tab === b.dataset.tab; p.classList.toggle("is-on", on); if (on) wake(p); else rest(p); }); });
+    panels.forEach(function (p) { follow($(".film", p), $$(".steps > li", p), S.steps[p.dataset.tab], "--progress", "%"); });
+  }
+  var life = $("#life");
+  if (life) follow($(".film", life), $$(".marks > li", life), S.steps.person);
+  function follow(el, steps, times, mark, unit) {
+    if (!el || !el.film || !times) return;
+    var f = el.film, now = -1;
+    steps.forEach(function (s, i) { s.addEventListener("click", function () { var v = f.load(); f.stopped = false; v.currentTime = times[i] + .02; f.go(); }); s.style.cursor = "pointer"; });
+    (function frame() {
+      requestAnimationFrame(frame);
+      if (!f.video || !f.seen || !f.video.duration) return;
+      var t = f.video.currentTime, i = 0;
+      while (i + 1 < times.length && t >= times[i + 1]) i++;
+      if (i !== now) { now = i; steps.forEach(function (s, k) { s.classList.toggle("is-on", k === i); s.classList.toggle("is-done", k < i);  if (mark) s.style.setProperty(mark, k < i ? "100%" : "0%"); }); }
+      var end = i + 1 < times.length ? times[i + 1] : f.video.duration;
+      if (mark && steps[i]) steps[i].style.setProperty(mark, (100 * clamp((t - times[i]) / (end - times[i]), 0, 1)).toFixed(1) + unit);
+    })();
+  }
+
+  // ---- what they say
+  var other = $("#life .another"), said = $("#life blockquote"), says = S.says, turn = 0;
+  if (other && said) other.addEventListener("click", function () { turn = (turn + 1) % says.length; said.textContent = says[turn]; });
+
+  // ---- the four eras, all at the same moment
+  var eras = $("#eras");
+  if (eras) {
+    var box = $(".comparison", eras), stage = $$(".film", box).map(function (e) { return e.film; }), lines = $$(".era-caption p", eras), stops = $$(".tabs button", eras), slide = $(".divider input", eras), at = 0, beside = 1;
+    var pickEra = function (n) {
+      at = n; beside = (n + 1) % 4;
+      stage.forEach(function (f, i) { f.el.classList.toggle("is-on", i === at); f.el.classList.toggle("neighbour", i === beside); f.el.inert = i !== at; if (i !== at && i !== beside) f.halt(); });
+      lines.forEach(function (l, i) { l.classList.toggle("is-on", i === n); });
+      setTimeout(function () { [stage[at], stage[beside]].forEach(function (f) { f.seen = stage.some(function (o) { return o.seen; }) || f.seen; f.stopped = stage[at].stopped; f.go(); }); }, 40);
+    };
+    group(stops, pickEra);
+    var cut = function () { box.style.setProperty("--split", slide.value + "%"); };
+    slide.addEventListener("input", cut);
+    $$(".film-toggle", box).forEach(function (b) { b.addEventListener("click", function () { var o = stage[beside]; o.stopped = stage[at].stopped; if (o.stopped) o.halt(); else { o.seen = true; o.go(); } }); });
+    setInterval(function () { var a = stage[at].video, b = stage[beside].video; if (a && b && !a.paused && a.duration && Math.abs(a.currentTime - b.currentTime) > .1 && a.currentTime < a.duration - .5) b.currentTime = a.currentTime + .03; }, 1200);
+    pickEra(0);
+  }
+
+  // ---- the world comes
+  var go = $("#go");
+  if (go) { var ways = $$(".film", go), choices = $$(".tabs button", go); group(choices, function (i, b) { ways.forEach(function (w) { var on = w.dataset.tab === b.dataset.tab; w.classList.toggle("is-on", on); if (on) wake(w.parentNode); else w.film.halt(); }); }); }
+
+  // ---- the numbers of a city that was really played
+  var rule = $("#rule .chart");
+  if (rule) (function () {
+    var svg = $("svg", rule), L = 90, R = 1170, T = 32, B = 372, D = S.chart, n = D.residents.length, kinds = { residents: ["residents"], money: ["income", "spending"], approval: ["approval"], traffic: ["traffic"], visitors: ["visitors"] };
+    var box = $("#rule"), now = $(".now", box), year = $(".year", box), whys = $$(".why p", box), legend = $(".legend", box), hand = $("input", rule), kind = "residents", at = n - 1, high = 1, grown = still ? 1 : 0, format = new Intl.NumberFormat(S.lang), short = new Intl.NumberFormat(S.lang, { notation: "compact" });
+    var pct = function (k) { return k === "approval" || k === "traffic"; };
+    var say = function (k, v, f) { return pct(k) ? v + "%" : (k === "income" || k === "spending" ? "$" : "") + (f || format).format(v); };
+    var X = function (i) { return L + (R - L) * i / (n - 1); }, Y = function (v) { return B - (B - T) * v / high; };
+    svg.innerHTML = '<defs><linearGradient id="water" x2="0" y2="1"><stop stop-color="currentColor" stop-opacity=".32"/><stop offset="1" stop-color="currentColor" stop-opacity=".03"/></linearGradient><clipPath id="grown"><rect x="0" y="0" width="1200" height="420"/></clipPath></defs><path class="grid"/><g class="axis"></g><g clip-path="url(#grown)"><path class="area" fill="url(#water)"/><path class="series"/><path class="series spending"/></g><g class="cursor"><path d="M0 20V372"/><circle r="9"/><circle r="9" class="spending"/></g>';
+    var side = $(".axis-y", rule) || rule.appendChild(document.createElement("div")), foot = $(".axis-x", rule) || rule.appendChild(document.createElement("div"));
+    side.className = "axis-y"; foot.className = "axis-x"; side.setAttribute("aria-hidden", "true"); foot.setAttribute("aria-hidden", "true");
+    hand.max = n - 1;
+    var curtain = $("#grown rect", svg), started = 0;
+    function draw() {
+      var keys = kinds[kind], most = pct(keys[0]) ? 100 : Math.max.apply(0, keys.map(function (k) { return Math.max.apply(0, D[k]); })), unit = Math.pow(10, Math.floor(Math.log10(most / 4))), step = pct(keys[0]) ? 25 : [1, 1.5, 2, 2.5, 3, 4, 5, 7.5, 10].map(function (m) { return m * unit; }).filter(function (v) { return v * 4 >= most; })[0], i, d = "", a = "", y = [], x = [];
+      high = step * 4;
+      for (i = 0; i <= 4; i++) { d += "M" + L + " " + Y(i * step) + "H" + R; a += '<text x="74" y="' + (Y(i * step) + 7) + '" text-anchor="end">' + say(keys[0], i * step, short) + "</text>"; y.unshift("<span>" + say(keys[0], i * step, short) + "</span>"); }
+      for (i = 0; i <= 6; i++) { var px = L + (R - L) * i / 6; d += "M" + px + " " + T + "V" + B; a += '<text x="' + px + '" y="408" text-anchor="middle">' + i * 3 + "</text>"; x.push("<span>" + i * 3 + "</span>"); }
+      $(".grid", svg).setAttribute("d", d); $(".axis", svg).innerHTML = a; side.innerHTML = y.join(""); foot.innerHTML = x.join("");
+      var lines = keys.map(function (k) { return "M" + D[k].map(function (v, i) { return X(i).toFixed(1) + " " + Y(v).toFixed(1); }).join("L"); });
+      $(".area", svg).setAttribute("d", lines[0] + "V" + B + "H" + L + "Z");
+      var s = $$(".series", svg); s[0].setAttribute("d", lines[0]); s[1].setAttribute("d", lines[1] || "");
+      rule.dataset.metric = kind; hand.setAttribute("aria-label", S.t["rule." + kind]);
+      if (!still) { started = performance.now(); requestAnimationFrame(open); } else point(at);
     }
-    sound.on = !sound.on; if (sound.on) { sound.a.resume(); sound.m.play().catch(() => { }); } else { sound.a.suspend(); sound.m.pause(); } side.sound.classList.toggle('is-on', sound.on); side.sound.setAttribute('aria-pressed', sound.on);
-  }
-  function play(text) {
-    live = true; laid = false; C.start(false); const kept = text === undefined ? null : text; if (kept) { C.unpack(kept); laid = true; } else C.fresh(); start.classList.remove('is-open'); board.classList.add('is-live'); C.keep(); pick(C.streets ? 'hand' : 'street'); bar();
-  }
-  async function share() {
-    const link = location.origin + location.pathname + '#c=' + C.pack(); try { if (navigator.share && matchMedia('(pointer: coarse)').matches) { await navigator.share({ title: C.state.name + ' · Seapolis', url: link }); return; } await navigator.clipboard.writeText(link); tell(t('play.copied')); } catch (e) { if (e.name !== 'AbortError') { history.replaceState(null, '', link); tell(link); } }
-  }
-  function photo() {
-    const c = C.picture(), g = c.getContext('2d'), logo = new Image(); logo.onload = () => { const w = c.width * .2, h = w * logo.height / logo.width; g.drawImage(logo, 30, 26, w, h); g.font = '600 38px Barlow, sans-serif'; g.fillStyle = '#051D26'; const x = C.state.name + ' · ' + num(C.state.people) + ' ' + t('play.people').toLowerCase(), m = g.measureText(x).width; g.fillRect(0, c.height - 72, m + 60, 72); g.fillStyle = '#FFF4DC'; g.fillText(x, 30, c.height - 24); c.toBlob(b => { const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = (C.state.name || 'Seapolis') + '.jpg'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); }, 'image/jpeg', .9); }; logo.src = X.base + 'brand/seapolis-line.webp';
-  }
-  async function begin() {
-    C = window.SeapolisCity(canvas, hear, X.base + 'city/'); window.CITY = C; await C.ready(); board.classList.add('is-ready');
-    const link = /^#c=(.+)/.exec(location.hash), [go, example] = $$('button', start); let kept = null; try { kept = localStorage.getItem('seapolis-city'); } catch (e) { }
-    if (link && C.unpack(link[1])) { live = true; C.start(true); start.classList.remove('is-open'); s.scrollIntoView(); bar(); } else if (link || !C.streets) C.sample(2);
-    // whoever has a city goes back to it
-    if (kept && !link) { const w = kept.split('.')[1]; go.lastChild.textContent = t('end.play') + (w ? ' (' + decodeURIComponent(w) + ')' : ''); const anew = document.createElement('button'); anew.textContent = t('play.again'); go.after(anew); on(anew, 'click', () => play()); }
-    on(go, 'click', () => { if (C.visitor) { history.replaceState(null, '', location.pathname); const p = C.pack(); play(p); } else play(kept && !link ? kept : undefined); });
-    on(example, 'click', () => { C.sample(2); play(C.pack()); pick('hand'); });
-    for (const k in tools) on(tools[k], 'click', () => pick(k));
-    $$('button', tray).forEach(b => on(b, 'click', () => { const k = b.dataset.building, r = C.KINDS[k]; if ((r.from || 0) > C.state.era) return tell(t('play.no.era')); if (r.cost > C.state.cash) return tell(t('play.no.money')); C.tool = k; $$('button', tray).forEach(x => x.classList.toggle('is-on', x === b)); if (innerHeight < 700 || innerWidth < 700) tray.classList.remove('is-open'); }));
-    const [yes, no] = $$('button', ask); on(yes, 'click', () => { C.accept(); C.keep(); bar(); note(600, .08); }); on(no, 'click', () => C.drop());
-    const [up, keep, off] = $$('button', card); on(up, 'click', () => { if (C.chosen && C.raise(C.chosen)) { open(C.chosen); bar(); C.keep(); } }); on(keep, 'click', () => { if (C.chosen) { C.chosen.kept = !C.chosen.kept; open(C.chosen); C.keep(); } }); on(off, 'click', () => { if (C.chosen) C.demolish(C.chosen); });
-    on(side.bigger, 'click', () => C.zoom(1.35)); on(side.smaller, 'click', () => C.zoom(1 / 1.35)); on(side.night, 'click', () => { C.night(!C.dark); side.night.classList.toggle('is-on', C.dark); }); on(side.sound, 'click', noise); on(side.pause, 'click', () => { C.pause(!C.paused); side.pause.classList.toggle('is-on', C.paused); side.pause.title = t(C.paused ? 'play.go' : 'play.pause'); });
-    if (!board.requestFullscreen) side.full.hidden = true; on(side.full, 'click', () => { document.fullscreenElement ? document.exitFullscreen() : board.requestFullscreen(); }); on(side.share, 'click', share); on(side.photo, 'click', photo); on(side.again, 'click', () => { kept = null; start.classList.add('is-open'); live = false; card.classList.remove('is-open'); talk.classList.remove('is-open'); try { kept = localStorage.getItem('seapolis-city'); } catch (e) { } go.lastChild.textContent = t('end.play'); });
-    on(bName, 'input', () => { C.state.name = bName.value.trim() || 'Seapolis'; if (!C.visitor) C.keep(); }); on(bName, 'keydown', e => { if (e.key === 'Enter') bName.blur(); });
-    on(document, 'keydown', e => { if (e.key === 'Escape' && live) { pick('hand'); C.choose(null); C.drop(); } });
-    on(document, 'visibilitychange', () => { if (sound && sound.on) document.hidden ? (sound.a.suspend(), sound.m.pause()) : (sound.a.resume(), sound.m.play().catch(() => { })); });
-  }
-  // it is only fetched when the visitor gets near
-  if (/^#c=/.test(location.hash)) begin(); else new IntersectionObserver((l, o) => { if (l[0].isIntersecting) { o.disconnect(); begin(); } }, { rootMargin: '700px' }).observe(s);
-})();
+    function open(t) { var k = clamp((t - started) / 1100, 0, 1); k = 1 - Math.pow(1 - k, 3); curtain.setAttribute("width", L + (R - L + 30) * k); if (!touched) point((n - 1) * k); if (k < 1) requestAnimationFrame(open); }
+    var touched = false;
+    function point(i) {
+      at = clamp(Math.round(i), 0, n - 1);
+      var keys = kinds[kind], dots = $$(".cursor circle", svg);
+      $(".cursor", svg).setAttribute("transform", "translate(" + X(at) + " 0)");
+      keys.forEach(function (k, j) { dots[j].setAttribute("cy", Y(D[k][at])); });
+      now.textContent = keys.map(function (k) { return say(k, D[k][at]); }).join(" / ");
+      year.textContent = S.t["rule.year"].replace("{0}", Math.floor(at / 12) + 1);
+      hand.value = at; hand.setAttribute("aria-valuetext", year.textContent + ", " + now.textContent);
+    }
+    hand.addEventListener("input", function () { touched = true; point(+hand.value); });
+    rule.addEventListener("pointermove", function (e) { if (e.pointerType !== "mouse") return; touched = true; var r = svg.getBoundingClientRect(); point(((e.clientX - r.left) / r.width * 1200 - L) / (R - L) * (n - 1)); });
+    group($$(".tabs button", box), function (i, b) { kind = b.dataset.metric; touched = false; whys.forEach(function (w) { w.classList.toggle("is-on", w.dataset.metric === kind); }); legend.hidden = kind !== "money"; draw(); });
+    var once = new IntersectionObserver(function (all) { if (all[0].isIntersecting) { once.disconnect(); draw(); } }, { threshold: .3 });
+    once.observe(svg);
+  })();
+
+  // ---- the buildings
+  var services = $("#services");
+  if (services) (function () {
+    var detail = $(".building", services), cards = $$(".wall button", services), numbers = $$("dd", detail), format = new Intl.NumberFormat(S.lang);
+    function look(c) {
+      cards.forEach(function (k) { k.classList.toggle("is-on", k === c); k.setAttribute("aria-pressed", k === c); });
+      var v = S.cards[c.dataset.card], img = $("img", c);
+      $("img", detail).src = img.src; $("h3", detail).textContent = img.alt;
+      ["$" + format.format(v[0]), "$" + format.format(v[1]), format.format(v[2])].forEach(function (x, i) { numbers[i].textContent = x; });
+    }
+    group($$(".tabs button", services), function (i, b) {
+      cards.forEach(function (c) { c.hidden = b.dataset.filter !== "all" && c.dataset.group !== b.dataset.filter; });
+      look(cards.filter(function (c) { return !c.hidden; })[0]);
+      $(".wall", services).scrollTop = 0;
+    });
+    cards.forEach(function (c) { c.addEventListener("click", function () { look(c); }); });
+    look(cards[0]);
+  })();
+
+  // ---- the top of the page
+  var top = document.getElementById("top"), open = $(".menu-open"), nav = $("#top nav");
+  addEventListener("scroll", function () { document.body.classList.toggle("scrolled", scrollY > 40); }, { passive: true });
+  document.body.classList.toggle("scrolled", scrollY > 40);
+  if (open) open.addEventListener("click", function () { var on = top.classList.toggle("is-open"); open.setAttribute("aria-expanded", on); });
+  if (nav) nav.addEventListener("click", function (e) { if (e.target.closest("a")) { top.classList.remove("is-open"); if (open) open.setAttribute("aria-expanded", false); } });
+  $$(".lang a").forEach(function (a) { a.addEventListener("click", function () { try { localStorage.setItem("seapolis-lang", a.lang.slice(0, 2)); } catch (e) { } }); });
+  document.addEventListener("click", function (e) { $$("details.lang[open]").forEach(function (d) { if (!d.contains(e.target)) d.open = false; }); });
 })();

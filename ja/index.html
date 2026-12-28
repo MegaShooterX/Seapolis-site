@@ -1,158 +1,412 @@
 <!doctype html>
-<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Seapolis｜住民ひとりひとりに暮らしがある、海辺の街づくりゲーム</title><meta name="description" content="1920年から未来まで、海辺の街をつくって治めよう。住民にはそれぞれ名前と家と一日があります。WindowsとAndroid向け。アカウントもネット接続も不要。ミニシティはこのページで遊べます。"><meta name="keywords" content="街づくり, 街づくりゲーム, シティビルディング, シミュレーション, ビーチの街, 市長ゲーム, オフラインゲーム, Windows, Android">
-<link rel="icon" type="image/png" href="../brand/icon-64.png"><link rel="canonical" href="https://megashooterx.github.io/Seapolis-site/ja/"><link rel="alternate" hreflang="en" href="https://megashooterx.github.io/Seapolis-site/"><link rel="alternate" hreflang="pt-BR" href="https://megashooterx.github.io/Seapolis-site/pt-br/"><link rel="alternate" hreflang="es" href="https://megashooterx.github.io/Seapolis-site/es/"><link rel="alternate" hreflang="fr" href="https://megashooterx.github.io/Seapolis-site/fr/"><link rel="alternate" hreflang="de" href="https://megashooterx.github.io/Seapolis-site/de/"><link rel="alternate" hreflang="it" href="https://megashooterx.github.io/Seapolis-site/it/"><link rel="alternate" hreflang="ja" href="https://megashooterx.github.io/Seapolis-site/ja/"><link rel="alternate" hreflang="zh-Hans" href="https://megashooterx.github.io/Seapolis-site/zh/"><link rel="alternate" hreflang="x-default" href="https://megashooterx.github.io/Seapolis-site/"><meta name="theme-color" content="#051D26"><meta property="og:type" content="website"><meta property="og:site_name" content="Seapolis"><meta property="og:title" content="Seapolis｜住民ひとりひとりに暮らしがある、海辺の街づくりゲーム"><meta property="og:description" content="1920年から未来まで、海辺の街をつくって治めよう。住民にはそれぞれ名前と家と一日があります。WindowsとAndroid向け。アカウントもネット接続も不要。ミニシティはこのページで遊べます。"><meta property="og:url" content="https://megashooterx.github.io/Seapolis-site/ja/"><meta property="og:locale" content="ja_JP"><meta property="og:image" content="https://megashooterx.github.io/Seapolis-site/img/share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><link rel="apple-touch-icon" href="../brand/icon-180.png"><link rel="preload" href="../fonts/barlow-title.woff2" as="font" type="font/woff2" crossorigin><script type="application/ld+json">[{"@context": "https://schema.org", "@type": "VideoGame", "name": "Seapolis", "url": "https://megashooterx.github.io/Seapolis-site/ja/", "image": "https://megashooterx.github.io/Seapolis-site/img/share.jpg", "description": "1920年から未来まで、海辺の街をつくって治めよう。住民にはそれぞれ名前と家と一日があります。WindowsとAndroid向け。アカウントもネット接続も不要。ミニシティはこのページで遊べます。", "genre": ["City-building game", "Simulation"], "gamePlatform": ["Windows", "Android"], "operatingSystem": "Windows, Android", "applicationCategory": "Game", "playMode": "SinglePlayer", "inLanguage": ["en", "pt-BR"], "author": {"@type": "Organization", "name": "Praia Mar Dev"}, "publisher": {"@type": "Organization", "name": "Praia Mar Dev"}}, {"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": "ja", "mainEntity": [{"@type": "Question", "name": "いつ遊べますか？", "acceptedAnswer": {"@type": "Answer", "text": "日程はまだ決まっていません。本編は開発中ですが、このページのミニシティは今すぐ遊べます。"}}, {"@type": "Question", "name": "どの環境で動きますか？", "acceptedAnswer": {"@type": "Answer", "text": "WindowsとAndroidです。"}}, {"@type": "Question", "name": "ネット接続やアカウントは必要ですか？", "acceptedAnswer": {"@type": "Answer", "text": "いいえ。オフラインで遊べますし、登録も不要です。"}}, {"@type": "Question", "name": "街づくりゲームは初めてですが、向いていますか？", "acceptedAnswer": {"@type": "Answer", "text": "はい。ワンクリックで街区が家や店や広場で埋まります。もっと決めたくなったら、いつでもどうぞ。"}}, {"@type": "Question", "name": "全部自分で管理したい場合は？", "acceptedAnswer": {"@type": "Answer", "text": "33種類の道路、税金、予算、法律、都市計画、選挙、本当に流れる水と、それをためるダムがあります。"}}, {"@type": "Question", "name": "お金の管理や選挙なしのモードはありますか？", "acceptedAnswer": {"@type": "Answer", "text": "はい、フリーモードがあります。難易度も3段階です。"}}, {"@type": "Question", "name": "ゲームは何語に対応していますか？", "acceptedAnswer": {"@type": "Answer", "text": "現在は英語とブラジルポルトガル語です。今のところ、このサイトのほうが対応言語が多くなっています。"}}]}]</script><link rel="stylesheet" href="../style.css"></head>
-<body><a class="skip" href="#hero">本文へスキップ</a>
-<svg width="0" height="0" style="position:absolute;width:0;height:0"><defs><symbol id="i-play" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M5 2V18L18 10Z"/></symbol>
-<symbol id="i-down" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M3 6H6L10 10L14 6H17L10 14Z"/></symbol>
-<symbol id="i-menu" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M2 3H18V6H2ZM2 9H18V12H2ZM2 15H18V18H2Z"/></symbol>
-<symbol id="i-world" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 1A9 9 0 1 1 9.99 1M8 9H12Q10  -3 8 9M8 11Q10 23 12 11M3 9H6L7 4Q4 5 3 9M3 11H6L7 16Q4 15 3 11M17 9H14L13 4Q16 5 17 9M17 11H14L13 16Q16 15 17 11"/></symbol>
-<symbol id="i-hand" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M3 1L18 11L11 12L8 19Z"/></symbol>
-<symbol id="i-street" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M6 2H14L19 18H1ZM9 4V8H11V4ZM9 11V16H11V11Z"/></symbol>
-<symbol id="i-homes" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M1 9L10 1L19 9H17V18H12V12H8V18H3V9Z"/></symbol>
-<symbol id="i-shops" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M3 2H17L19 9H1ZM3 10H17V18H3ZM6 11V16H10V11Z"/></symbol>
-<symbol id="i-work" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M2 18V7L8 11V7L13 10L14 2H17L18 18Z"/></symbol>
-<symbol id="i-services" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M1 7L10 1L19 7ZM3 9H6V15H3ZM9 9H12V15H9ZM15 9H18V15H15ZM1 16H19V19H1Z"/></symbol>
-<symbol id="i-fill" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M1 16L12 5L15 8L4 19ZM14 4L16 0L18 4L20 5L16 7ZM3 6L5 2L7 6L5 9Z"/></symbol>
-<symbol id="i-remove" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M4 6H16L15 18H5ZM2 3H7V1H13V3H18V5H2Z"/></symbol>
-<symbol id="i-bigger" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M9 2H11V9H18V11H11V18H9V11H2V9H9Z"/></symbol>
-<symbol id="i-smaller" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M2 9H18V11H2Z"/></symbol>
-<symbol id="i-night" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M12 1A9 9 0 1 0 19 13Q7 16 12 1"/></symbol>
-<symbol id="i-day" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 1L13 4L17 3V7L20 10L17 13V17H13L10 20L7 17H3V13L0 10L3 7V3H7Z"/></symbol>
-<symbol id="i-sound" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M1 7H5L11 2V18L5 13H1ZM13 5Q19 10 13 15V12Q15 10 13 8ZM15 2Q25 10 15 18V16Q22 10 15 4Z"/></symbol>
-<symbol id="i-pause" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M4 2H8V18H4ZM12 2H16V18H12Z"/></symbol>
-<symbol id="i-full" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M2 2H8V4H4V8H2ZM12 2H18V8H16V4H12ZM2 12H4V16H8V18H2ZM12 16H16V12H18V18H12Z"/></symbol>
-<symbol id="i-share" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M1 16Q1 7 11 6V1L19 8L11 15V10Q4 10 1 16"/></symbol>
-<symbol id="i-photo" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M1 5H6L7 2H13L14 5H19V17H1ZM10 7A4 4 0 1 0 10.01 7"/></symbol>
-<symbol id="i-again" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M4 4A9 9 0 1 1 2 13H5A6 6 0 1 0 6 6L9 9H1V1Z"/></symbol>
-<symbol id="i-people" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 1A4 4 0 1 0 10.01 1M2 18Q2 10 10 10T18 18Z"/></symbol>
-<symbol id="i-approval" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18L2 10C-2 2 6 0 10 5C14 0 22 2 18 10Z"/></symbol>
-<symbol id="i-money" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M1 4H19V16H1ZM10 6A4 4 0 1 0 10.01 6"/></symbol>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seapolis：住民みんなに人生がある、海辺の街づくりゲーム</title>
+<meta name="description" content="海辺の街を1920年から未来まで築いて治めるゲーム。手で引く道路、伸びていく建物、名前と家を持つ住民、グラフ、条例、選挙を動画で紹介。Windows・Android対応、オフライン、アカウント不要。">
+<meta name="keywords" content="街づくり, 街づくりゲーム, シティビルディング, シミュレーション, ビーチの街, 市長ゲーム, オフラインゲーム, Windows, Android">
+<link rel="icon" type="image/png" href="../brand/icon-64.png"><link rel="canonical" href="https://megashooterx.github.io/Seapolis-site/ja/"><link rel="alternate" hreflang="en" href="https://megashooterx.github.io/Seapolis-site/"><link rel="alternate" hreflang="pt-BR" href="https://megashooterx.github.io/Seapolis-site/pt-br/"><link rel="alternate" hreflang="es" href="https://megashooterx.github.io/Seapolis-site/es/"><link rel="alternate" hreflang="fr" href="https://megashooterx.github.io/Seapolis-site/fr/"><link rel="alternate" hreflang="de" href="https://megashooterx.github.io/Seapolis-site/de/"><link rel="alternate" hreflang="it" href="https://megashooterx.github.io/Seapolis-site/it/"><link rel="alternate" hreflang="ja" href="https://megashooterx.github.io/Seapolis-site/ja/"><link rel="alternate" hreflang="zh-Hans" href="https://megashooterx.github.io/Seapolis-site/zh/"><link rel="alternate" hreflang="x-default" href="https://megashooterx.github.io/Seapolis-site/"><meta name="theme-color" content="#051D26"><meta property="og:type" content="website"><meta property="og:site_name" content="Seapolis"><meta property="og:title" content="Seapolis：住民みんなに人生がある、海辺の街づくりゲーム"><meta property="og:description" content="海辺の街を1920年から未来まで築いて治めるゲーム。手で引く道路、伸びていく建物、名前と家を持つ住民、グラフ、条例、選挙を動画で紹介。Windows・Android対応、オフライン、アカウント不要。"><meta property="og:url" content="https://megashooterx.github.io/Seapolis-site/ja/"><meta property="og:locale" content="ja_JP"><meta property="og:image" content="https://megashooterx.github.io/Seapolis-site/img/share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><link rel="apple-touch-icon" href="../brand/icon-180.png"><link rel="preload" href="../fonts/barlow-title.woff2" as="font" type="font/woff2" crossorigin><script type="application/ld+json">[{"@context": "https://schema.org", "@type": "VideoGame", "name": "Seapolis", "url": "https://megashooterx.github.io/Seapolis-site/ja/", "image": "https://megashooterx.github.io/Seapolis-site/img/share.jpg", "description": "海辺の街を1920年から未来まで築いて治めるゲーム。手で引く道路、伸びていく建物、名前と家を持つ住民、グラフ、条例、選挙を動画で紹介。Windows・Android対応、オフライン、アカウント不要。", "genre": ["City-building game", "Simulation"], "gamePlatform": ["Windows", "Android"], "operatingSystem": "Windows, Android", "applicationCategory": "Game", "playMode": "SinglePlayer", "inLanguage": ["en", "pt-BR"], "author": {"@type": "Organization", "name": "Praia Mar Dev"}, "publisher": {"@type": "Organization", "name": "Praia Mar Dev"}}, {"@context": "https://schema.org", "@type": "VideoObject", "name": "こうやって遊ぶ | Seapolis", "description": "このページの動画は、すべてゲームの中で撮影しました。", "thumbnailUrl": "https://megashooterx.github.io/Seapolis-site/film/hero.webp", "contentUrl": "https://megashooterx.github.io/Seapolis-site/film/hero.mp4", "uploadDate": "2026-12-28", "inLanguage": "ja"}, {"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": "ja", "mainEntity": [{"@type": "Question", "name": "いつ遊べますか？", "acceptedAnswer": {"@type": "Answer", "text": "日程はまだ決まっていません。ここで見られるのは、今のゲームそのままの姿です。"}}, {"@type": "Question", "name": "どの環境で動きますか？", "acceptedAnswer": {"@type": "Answer", "text": "WindowsとAndroidです。"}}, {"@type": "Question", "name": "ネット接続やアカウントは必要ですか？", "acceptedAnswer": {"@type": "Answer", "text": "いいえ。オフラインで遊べますし、登録も不要です。"}}, {"@type": "Question", "name": "街づくりゲームは初めてですが、向いていますか？", "acceptedAnswer": {"@type": "Answer", "text": "はい。ワンクリックで街区に家や店や広場が並び、そのまま街にまかせることもできます。"}}, {"@type": "Question", "name": "全部自分で管理したい場合は？", "acceptedAnswer": {"@type": "Answer", "text": "33種類の道路、車線、信号、税金、予算、条例、都市計画、選挙、そして本当に流れる水。"}}, {"@type": "Question", "name": "お金の管理や選挙なしのモードはありますか？", "acceptedAnswer": {"@type": "Answer", "text": "はい、フリーモードがあります。難易度も3段階です。"}}, {"@type": "Question", "name": "ゲームは何語に対応していますか？", "acceptedAnswer": {"@type": "Answer", "text": "現在は英語とブラジルポルトガル語です。今のところ、このサイトのほうが対応言語が多くなっています。"}}]}]</script>
+<link rel="preload" as="font" type="font/woff2" href="../fonts/barlow-title.woff2" crossorigin>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<svg class="symbols" aria-hidden="true"><defs>
+<symbol viewBox="0 0 24 24" id="i-play"><path d="M6 3v18l15-9Z"/></symbol>
+<symbol viewBox="0 0 24 24" id="i-pause"><path d="M5 4h5v16H5zM14 4h5v16h-5z"/></symbol>
+<symbol viewBox="0 0 24 24" id="i-large"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></symbol>
+<symbol viewBox="0 0 24 24" id="i-down"><path d="M5 9l7 7 7-7"/></symbol>
+<symbol viewBox="0 0 24 24" id="i-globe"><path d="M22 12A10 10 0 1 1 2 12a10 10 0 1 1 20 0M2 12h20M12 2q-9 10 0 20 9-10 0-20"/></symbol>
+<symbol viewBox="0 0 24 24" id="i-menu"><path d="M2 5h20M2 12h20M2 19h20"/></symbol>
+<symbol viewBox="0 0 24 24" id="i-close"><path d="M4 4l16 16M4 20 20 4"/></symbol>
+<symbol viewBox="0 0 24 24" id="i-film"><path d="M2 5h14v14H2zM16 10l6-4v12l-6-4"/></symbol>
+<symbol viewBox="0 0 24 24" id="i-windows"><path d="M1 3l9-1v9H1zm11-1.3L23 0v11H12zM1 13h9v9l-9-1zm11 0h11v11l-11-1.7z"/></symbol>
+<symbol viewBox="0 0 24 24" id="i-android"><path d="M2 18a10 10 0 0 1 20 0ZM7 9 4 4m13 5 3-5M7 14h1m8 0h1"/></symbol>
+<symbol viewBox="0 0 24 24" id="i-again"><path d="M3 12a9 9 0 1 1 2 6M3 4v8h8"/></symbol>
+<symbol viewBox="0 0 24 24" id="i-up"><path d="M12 22V2M4 10l8-8 8 8"/></symbol>
+<symbol viewBox="0 0 24 24" id="i-chat"><path d="M3 3h18v14H10l-6 5v-5H3zM7 10h2m2 0h2m2 0h2"/></symbol>
+<symbol viewBox="0 0 24 24" id="i-tick"><path d="M3 12l6 6L21 5"/></symbol>
+<symbol viewBox="0 0 24 24" id="i-right"><path d="M2 12h19m-7-7 7 7-7 7"/></symbol>
+<symbol viewBox="0 0 24 24" id="i-sun"><path d="M2 16h20M6 16a6 6 0 0 1 12 0M12 7V2M5.5 9.5 2 6M18.5 9.5 22 6M2 20q2.5-2 5 0t5 0 5 0 5 0"/></symbol>
+<symbol viewBox="0 0 24 24" id="i-draw"><path d="M3 21l1-5L17 3l4 4L8 20zM14 6l4 4"/></symbol>
+<symbol viewBox="0 0 24 24" id="i-join"><path d="M3 3v6q0 4 4 4h10q4 0 4 4v4M3 21v-4q0-4 4-4m10 0q4 0 4-4V3M12 2v20"/></symbol>
+<symbol viewBox="0 0 24 24" id="i-pull"><path d="M2 12h20M12 2v20M8 6l4-4 4 4M8 18l4 4 4-4M6 8l-4 4 4 4M18 8l4 4-4 4"/></symbol>
+<symbol viewBox="0 0 24 24" id="i-fill"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></symbol>
+<symbol viewBox="0 0 24 24" id="i-drag"><path d="M7 6l-5 6 5 6m10-12 5 6-5 6M12 4v16"/></symbol>
 </defs></svg>
-<header id="top"><a href="#hero"><img class="logo" src="../brand/seapolis-line.webp" width="900" height="302" alt="Seapolis｜住民ひとりひとりに暮らしがある、海辺の街づくりゲーム"></a><nav><a href="#play">プレイ</a><a href="#eras">時代</a><a href="#build">建設</a><a href="#people">住民</a><a href="#services">建物</a><a href="#faq">よくある質問</a></nav><details class="lang"><summary aria-label="言語"><svg aria-hidden="true"><use href="#i-world"/></svg>日本語<svg aria-hidden="true"><use href="#i-down"/></svg></summary><div><a lang="en" hreflang="en" href=".././">English</a><a lang="pt-BR" hreflang="pt-BR" href="../pt-br/">Português</a><a lang="es" hreflang="es" href="../es/">Español</a><a lang="fr" hreflang="fr" href="../fr/">Français</a><a lang="de" hreflang="de" href="../de/">Deutsch</a><a lang="it" hreflang="it" href="../it/">Italiano</a><a lang="ja" hreflang="ja" href="../ja/" aria-current=page>日本語</a><a lang="zh-Hans" hreflang="zh-Hans" href="../zh/">简体中文</a></div></details>
-<button class="menu-open" data-key="nav.menu"><svg aria-hidden="true"><use href="#i-menu"/></svg>メニュー</button></header>
+<a class="skip" href="#hero">本文へスキップ</a>
+<header id="top">
+<a class="logo" href="#hero"><img src="../brand/seapolis-line.webp" width="900" height="302" alt="Seapolis"></a>
+<nav id="navigation"><a href="#life">住民</a>
+<a href="#play">遊び方</a>
+<a href="#eras">時代</a>
+<a href="#rule">グラフ</a>
+<a href="#services">建物</a>
+<a href="#faq">よくある質問</a></nav>
+<details class="lang">
+<summary aria-label="言語"><svg class="icon i-globe" aria-hidden="true"><use href="#i-globe"/></svg><span>日本語</span><svg class="icon i-down" aria-hidden="true"><use href="#i-down"/></svg></summary>
+<div><a lang="en" hreflang="en" href=".././">English</a><a lang="pt-BR" hreflang="pt-BR" href="../pt-br/">Português</a><a lang="es" hreflang="es" href="../es/">Español</a><a lang="fr" hreflang="fr" href="../fr/">Français</a><a lang="de" hreflang="de" href="../de/">Deutsch</a><a lang="it" hreflang="it" href="../it/">Italiano</a><a lang="ja" hreflang="ja" href="../ja/" aria-current=page>日本語</a><a lang="zh-Hans" hreflang="zh-Hans" href="../zh/">简体中文</a></div>
+</details>
+<button class="menu-open" aria-label="メニュー" aria-expanded="false" aria-controls="navigation"><svg class="icon i-menu" aria-hidden="true"><use href="#i-menu"/></svg><svg class="icon i-close" aria-hidden="true"><use href="#i-close"/></svg></button>
+</header>
 <main>
-<section id="hero"><picture><source media="(max-aspect-ratio: 4/5)" srcset="../img/cover-tall.webp 900w"><img src="../img/cover.webp" srcset="../img/cover-s.webp 800w, ../img/cover.webp 2560w" sizes="100vw" width="2560" height="1440" alt="Seapolisのイラスト：砂浜と山のあいだの街"></picture><div class="welcome"><img class="logo" src="../brand/seapolis-line.webp" width="900" height="302" alt="Seapolis｜住民ひとりひとりに暮らしがある、海辺の街づくりゲーム">
-<h1>砂浜から、摩天楼へ</h1><p>誰もいない島、砂浜、そして市長はあなた。街をつくって、その暮らしをのんびり眺めよう。</p>
-<div class="actions"><a class="btn sun" href="#play"><svg aria-hidden="true"><use href="#i-play"/></svg>ミニシティで遊ぶ</a><a class="btn" href="#eras">ゲームを見る<svg aria-hidden="true"><use href="#i-down"/></svg></a></div>
-<small>WindowsとAndroid向けに開発中</small></div></section>
-<section id="play"><div class="board"><img class="standin" src="../city/shore.webp" width="1536" height="944" loading="lazy" alt="">
-<canvas id="city" width="1536" height="944" aria-label="はじめての街を、ここで"></canvas>
-<div class="hud"><input placeholder="街の名前" aria-label="街の名前"><span title="年">1920年</span><span title="住民"><svg aria-hidden="true"><use href="#i-people"/></svg><output>0</output></span><span title="資金"><svg aria-hidden="true"><use href="#i-money"/></svg><output>50,000</output></span><span title="支持率"><svg aria-hidden="true"><use href="#i-approval"/></svg><output>80%</output></span><div class="demand"><meter min="0" max="100" value="90" aria-label="住宅"></meter><meter min="0" max="100" value="50" aria-label="お店"></meter><meter min="0" max="100" value="30" aria-label="仕事"></meter></div></div>
-<div class="goal">次の時代：住民{0}人<progress max="100" value="25"></progress></div>
-<div class="side">
-<button data-tool="bigger" aria-label="寄る" title="寄る"><svg aria-hidden="true"><use href="#i-bigger"/></svg></button>
-<button data-tool="smaller" aria-label="離れる" title="離れる"><svg aria-hidden="true"><use href="#i-smaller"/></svg></button>
-<button data-tool="night" aria-label="夜" title="夜"><svg aria-hidden="true"><use href="#i-night"/></svg><svg aria-hidden="true"><use href="#i-day"/></svg></button>
-<button data-tool="sound" aria-label="サウンド" title="サウンド"><svg aria-hidden="true"><use href="#i-sound"/></svg></button>
-<button data-tool="pause" aria-label="一時停止" title="一時停止"><svg aria-hidden="true"><use href="#i-pause"/></svg><svg aria-hidden="true"><use href="#i-play"/></svg></button>
-<button data-tool="full" aria-label="全画面" title="全画面"><svg aria-hidden="true"><use href="#i-full"/></svg></button>
-<button data-tool="share" aria-label="街をシェア" title="街をシェア"><svg aria-hidden="true"><use href="#i-share"/></svg></button>
-<button data-tool="photo" aria-label="写真を保存" title="写真を保存"><svg aria-hidden="true"><use href="#i-photo"/></svg></button>
-<button data-tool="again" aria-label="やり直す" title="やり直す"><svg aria-hidden="true"><use href="#i-again"/></svg></button></div><div class="dock"><div class="hint">草地をドラッグして道路を引こう</div><div class="tray popup"><button data-building="waterworks"><img src="../img/card-waterworks.webp" width="440" height="220" loading="lazy" alt=""><span data-name>浄水場</span><output>$180,000</output></button><button data-building="clinic"><img src="../img/card-clinic.webp" width="440" height="220" loading="lazy" alt=""><span data-name>診療所</span><output>$90,000</output></button><button data-building="school"><img src="../img/card-school.webp" width="440" height="220" loading="lazy" alt=""><span data-name>学校</span><output>$160,000</output></button><button data-building="firestation"><img src="../img/card-firestation.webp" width="440" height="220" loading="lazy" alt=""><span data-name>消防署</span><output>$140,000</output></button><button data-building="park"><img src="../img/card-park.webp" width="440" height="220" loading="lazy" alt=""><span data-name>公園</span><output>$45,000</output></button><button data-building="windturbine"><img src="../img/card-windturbine.webp" width="440" height="220" loading="lazy" alt=""><span data-name>風車</span><output>$70,000</output></button><button data-building="lighthouse"><img src="../img/card-lighthouse.webp" width="440" height="220" loading="lazy" alt=""><span data-name>灯台</span><output>$170,000</output></button><button data-building="market"><img src="../img/card-market.webp" width="440" height="220" loading="lazy" alt=""><span data-name>市場</span><output>$280,000</output></button><button data-building="bandshell"><img src="../img/card-bandshell.webp" width="440" height="220" loading="lazy" alt=""><span data-name>野外音楽堂</span><output>$230,000</output></button><button data-building="policestation"><img src="../img/card-policestation.webp" width="440" height="220" loading="lazy" alt=""><span data-name>警察署</span><output>$120,000</output></button><button data-building="surfschool"><img src="../img/card-surfschool.webp" width="440" height="220" loading="lazy" alt=""><span data-name>サーフィンスクール</span><output>$48,000</output></button><button data-building="ferriswheel"><img src="../img/card-ferriswheel.webp" width="440" height="220" loading="lazy" alt=""><span data-name>観覧車</span><output>$420,000</output></button><button data-building="hospital"><img src="../img/card-hospital.webp" width="440" height="220" loading="lazy" alt=""><span data-name>病院</span><output>$620,000</output></button><button data-building="skatepark"><img src="../img/card-skatepark.webp" width="440" height="220" loading="lazy" alt=""><span data-name>スケートパーク</span><output>$65,000</output></button><button data-building="cityhall"><img src="../img/card-cityhall.webp" width="440" height="220" loading="lazy" alt=""><span data-name>市庁舎</span><output>$240,000</output></button></div><div class="tools">
-<button data-tool="hand" class="is-on" aria-label="見る"><svg aria-hidden="true"><use href="#i-hand"/></svg><span>見る</span></button>
-<button data-tool="street" aria-label="道路"><svg aria-hidden="true"><use href="#i-street"/></svg><span>道路</span></button>
-<button data-tool="homes" aria-label="住宅"><svg aria-hidden="true"><use href="#i-homes"/></svg><span>住宅</span></button>
-<button data-tool="shops" aria-label="お店"><svg aria-hidden="true"><use href="#i-shops"/></svg><span>お店</span></button>
-<button data-tool="work" aria-label="仕事"><svg aria-hidden="true"><use href="#i-work"/></svg><span>仕事</span></button>
-<button data-tool="services" aria-label="サービス"><svg aria-hidden="true"><use href="#i-services"/></svg><span>サービス</span></button>
-<button data-tool="fill" aria-label="おまかせ"><svg aria-hidden="true"><use href="#i-fill"/></svg><span>おまかせ</span></button>
-<button data-tool="remove" aria-label="削除"><svg aria-hidden="true"><use href="#i-remove"/></svg><span>削除</span></button></div></div>
-<aside class="building popup"><h3 data-name></h3><p>ここに{0}人が住んでいる</p>
-<button data-key="play.floor">階を増やす</button>
-<button data-key="play.keep">保護する：ずっと変わらない</button>
-<button data-key="play.demolish">撤去</button></aside>
-<aside class="speech popup"><output></output></aside><div role="status" class="toast popup">リンクをコピーしました。開いた人はあなたの街を見られます。</div>
-<div class="confirm popup">建物{0}棟、{1}<button class="sun" data-key="play.yes">建設</button>
-<button data-key="play.cancel">キャンセル</button></div><div class="start popup is-open"><div><h2>はじめての街を、ここで</h2><p>このボードにあるものは、すべてゲームの中で撮影しました。道を引き、区画をひらいて、誰が越してくるか見てみましょう。</p>
-<button class="sun" data-key="play.start"><svg aria-hidden="true"><use href="#i-play"/></svg>就任する</button>
-<button data-key="play.example">完成した街を見る</button></div></div></div><div class="note">これはほんの一部です。ゲームでは島まるごとの3Dで、街は住民8万人まで育ちます。</div></section>
-<section id="numbers"><div><strong>4</strong>つの時代、1920年から未来まで</div><div><strong>45</strong>公共施設</div><div><strong>33</strong>道路の種類</div><div><strong>55</strong>種の乗り物、車体はすべて別</div><div><strong>80,000</strong>人、最大の街の住民数</div></section>
-<section id="eras" class="split sand"><div class="copy"><h2>ひとつの場所、4つの時代</h2><p>時をめぐろう。街は変わっても、古いものは鐘や鎧戸とともに残せます。</p><div class="tabs">
-<button class="is-on" data-key="eras.train">駅</button>
-<button data-key="eras.port">港</button>
-<button data-key="eras.air">空港</button></div><input aria-label="ひとつの場所、4つの時代" type="range" min="0" max="3" value="0"><div class="tabs">
-<button class="is-on" data-key="era.0">1920年</button>
-<button data-key="era.1">1960年</button>
-<button data-key="era.2">現代</button>
-<button data-key="era.3">未来</button></div><div class="lines"><span class="is-on">石畳の道、荷馬車、鎧戸のある家。4階建てが空の高さ。</span><span>アスファルト、コンクリート、丸みのある車。建物は15階まで。</span><span>ガラスの高層ビルと本物の交通。街には旧市街ができました。</span><span>どの階にも庭があり、屋根が電気をつくります。</span></div></div><div class="stage era-stage"><img class="is-on" src="../img/era-train-0.webp" srcset="../img/era-train-0-s.webp 800w, ../img/era-train-0.webp 1600w" sizes="(max-width:800px) 100vw, 60vw" width="1600" height="900" loading="lazy" alt="駅, 1920年">
-<img src="../img/era-train-1.webp" srcset="../img/era-train-1-s.webp 800w, ../img/era-train-1.webp 1600w" sizes="(max-width:800px) 100vw, 60vw" width="1600" height="900" loading="lazy" alt="駅, 1960年">
-<img src="../img/era-train-2.webp" srcset="../img/era-train-2-s.webp 800w, ../img/era-train-2.webp 1600w" sizes="(max-width:800px) 100vw, 60vw" width="1600" height="900" loading="lazy" alt="駅, 現代">
-<img src="../img/era-train-3.webp" srcset="../img/era-train-3-s.webp 800w, ../img/era-train-3.webp 1600w" sizes="(max-width:800px) 100vw, 60vw" width="1600" height="900" loading="lazy" alt="駅, 未来">
-<img src="../img/era-port-0.webp" srcset="../img/era-port-0-s.webp 800w, ../img/era-port-0.webp 1600w" sizes="(max-width:800px) 100vw, 60vw" width="1600" height="900" loading="lazy" alt="港, 1920年">
-<img src="../img/era-port-1.webp" srcset="../img/era-port-1-s.webp 800w, ../img/era-port-1.webp 1600w" sizes="(max-width:800px) 100vw, 60vw" width="1600" height="900" loading="lazy" alt="港, 1960年">
-<img src="../img/era-port-2.webp" srcset="../img/era-port-2-s.webp 800w, ../img/era-port-2.webp 1600w" sizes="(max-width:800px) 100vw, 60vw" width="1600" height="900" loading="lazy" alt="港, 現代">
-<img src="../img/era-port-3.webp" srcset="../img/era-port-3-s.webp 800w, ../img/era-port-3.webp 1600w" sizes="(max-width:800px) 100vw, 60vw" width="1600" height="900" loading="lazy" alt="港, 未来">
-<img src="../img/era-air-0.webp" srcset="../img/era-air-0-s.webp 800w, ../img/era-air-0.webp 1600w" sizes="(max-width:800px) 100vw, 60vw" width="1600" height="900" loading="lazy" alt="空港, 1920年">
-<img src="../img/era-air-1.webp" srcset="../img/era-air-1-s.webp 800w, ../img/era-air-1.webp 1600w" sizes="(max-width:800px) 100vw, 60vw" width="1600" height="900" loading="lazy" alt="空港, 1960年">
-<img src="../img/era-air-2.webp" srcset="../img/era-air-2-s.webp 800w, ../img/era-air-2.webp 1600w" sizes="(max-width:800px) 100vw, 60vw" width="1600" height="900" loading="lazy" alt="空港, 現代">
-<img src="../img/era-air-3.webp" srcset="../img/era-air-3-s.webp 800w, ../img/era-air-3.webp 1600w" sizes="(max-width:800px) 100vw, 60vw" width="1600" height="900" loading="lazy" alt="空港, 未来"></div></section>
-<section id="grow" class="split reverse"><div class="copy"><h2>街は育つ。歴史は残る。</h2><p>家族が住んだまま、家に階が増えます。クレーンを引いて、建つ様子を見てみましょう。</p><div class="tabs">
-<button class="is-on" data-key="grow.house">家</button>
-<button data-key="grow.tower">ビル</button></div><p>引いて建設</p></div><div class="crane"><div class="stage "><img class="is-on" src="../img/grow-house-1.webp" srcset="../img/grow-house-1-s.webp 800w, ../img/grow-house-1.webp 1600w" sizes="(max-width:800px) 100vw, 60vw" width="1600" height="693" loading="lazy" alt="家 1/4">
-<img src="../img/grow-house-2.webp" srcset="../img/grow-house-2-s.webp 800w, ../img/grow-house-2.webp 1600w" sizes="(max-width:800px) 100vw, 60vw" width="1600" height="693" loading="lazy" alt="家 2/4">
-<img src="../img/grow-house-3.webp" srcset="../img/grow-house-3-s.webp 800w, ../img/grow-house-3.webp 1600w" sizes="(max-width:800px) 100vw, 60vw" width="1600" height="693" loading="lazy" alt="家 3/4">
-<img src="../img/grow-house-4.webp" srcset="../img/grow-house-4-s.webp 800w, ../img/grow-house-4.webp 1600w" sizes="(max-width:800px) 100vw, 60vw" width="1600" height="693" loading="lazy" alt="家 4/4">
-<img src="../img/grow-tower-1.webp" srcset="../img/grow-tower-1-s.webp 800w, ../img/grow-tower-1.webp 1600w" sizes="(max-width:800px) 100vw, 60vw" width="1600" height="752" loading="lazy" alt="ビル 1/4">
-<img src="../img/grow-tower-2.webp" srcset="../img/grow-tower-2-s.webp 800w, ../img/grow-tower-2.webp 1600w" sizes="(max-width:800px) 100vw, 60vw" width="1600" height="752" loading="lazy" alt="ビル 2/4">
-<img src="../img/grow-tower-3.webp" srcset="../img/grow-tower-3-s.webp 800w, ../img/grow-tower-3.webp 1600w" sizes="(max-width:800px) 100vw, 60vw" width="1600" height="752" loading="lazy" alt="ビル 3/4">
-<img src="../img/grow-tower-4.webp" srcset="../img/grow-tower-4-s.webp 800w, ../img/grow-tower-4.webp 1600w" sizes="(max-width:800px) 100vw, 60vw" width="1600" height="752" loading="lazy" alt="ビル 4/4"></div><input type="range" min="1" max="4" value="1" aria-label="引いて建設"></div></section>
-<section id="build" class="split"><div class="copy"><h2>ワンクリックで完成</h2><p>ゲームがまとめて考え、先に値段を見せます。細かく決めたい人は、道路も税金もサービスもすべて自由に。</p><div class="tabs">
-<button class="is-on" data-key="build.fill">街区を埋める</button>
-<button data-key="build.ring">ロータリー</button>
-<button data-key="build.cross">インターチェンジ</button>
-<button data-key="build.move">道路を動かす</button></div><div class="lines"><span class="is-on">街区を選ぶだけ。ゲームが家や店や広場を描き、値段を見せます。</span><span>交差点が、庭のあるロータリーに変わります。</span><span>交わる2本の道路が、ランプ付きのインターチェンジになります。</span><span>道路を別の場所へ引くと、建物も一緒に動きます。</span></div>
-<button class="sun swap"><span>やってみる</span><span>元に戻す</span></button></div><div class="work"><div class="stage "><img class="is-on" src="../img/fill-0.webp" srcset="../img/fill-0-s.webp 800w, ../img/fill-0.webp 1600w" sizes="(max-width:800px) 100vw, 60vw" width="1600" height="594" loading="lazy" alt="街区を埋める, 前">
-<img src="../img/fill-1.webp" srcset="../img/fill-1-s.webp 800w, ../img/fill-1.webp 1600w" sizes="(max-width:800px) 100vw, 60vw" width="1600" height="594" loading="lazy" alt="街区を埋める, 計画">
-<img src="../img/fill-2.webp" srcset="../img/fill-2-s.webp 800w, ../img/fill-2.webp 1600w" sizes="(max-width:800px) 100vw, 60vw" width="1600" height="594" loading="lazy" alt="街区を埋める, 工事">
-<img src="../img/fill-3.webp" srcset="../img/fill-3-s.webp 800w, ../img/fill-3.webp 1600w" sizes="(max-width:800px) 100vw, 60vw" width="1600" height="594" loading="lazy" alt="街区を埋める, 完成">
-<img src="../img/road-ring-0.webp" srcset="../img/road-ring-0-s.webp 800w, ../img/road-ring-0.webp 1600w" sizes="(max-width:800px) 100vw, 60vw" width="1600" height="594" loading="lazy" alt="ロータリー, 前">
-<img src="../img/road-ring-1.webp" srcset="../img/road-ring-1-s.webp 800w, ../img/road-ring-1.webp 1600w" sizes="(max-width:800px) 100vw, 60vw" width="1600" height="594" loading="lazy" alt="ロータリー, 完成">
-<img src="../img/road-cross-0.webp" srcset="../img/road-cross-0-s.webp 800w, ../img/road-cross-0.webp 1600w" sizes="(max-width:800px) 100vw, 60vw" width="1600" height="594" loading="lazy" alt="インターチェンジ, 前">
-<img src="../img/road-cross-1.webp" srcset="../img/road-cross-1-s.webp 800w, ../img/road-cross-1.webp 1600w" sizes="(max-width:800px) 100vw, 60vw" width="1600" height="594" loading="lazy" alt="インターチェンジ, 完成">
-<img src="../img/road-move-0.webp" srcset="../img/road-move-0-s.webp 800w, ../img/road-move-0.webp 1600w" sizes="(max-width:800px) 100vw, 60vw" width="1600" height="741" loading="lazy" alt="道路を動かす, 前">
-<img src="../img/road-move-1.webp" srcset="../img/road-move-1-s.webp 800w, ../img/road-move-1.webp 1600w" sizes="(max-width:800px) 100vw, 60vw" width="1600" height="741" loading="lazy" alt="道路を動かす, 完成"></div><div class="lines"><span class="is-on">前</span><span>計画</span><span>工事</span><span>完成</span></div></div></section>
-<section id="people" class="sand"><div class="life"><div class="copy"><h2>ここでは誰も、ただの数字じゃない</h2><p>レストランで昼食をとる人は、名前と家があり、道を歩いてきた住民です。誰のあとでもついていけます。</p></div><img src="../img/life-child.webp" srcset="../img/life-child-s.webp 800w, ../img/life-child.webp 1600w" sizes="(max-width:800px) 100vw, 50vw" width="1600" height="900" loading="lazy" alt=""><img src="../img/life-coffee.webp" srcset="../img/life-coffee-s.webp 800w, ../img/life-coffee.webp 1600w" sizes="(max-width:800px) 100vw, 50vw" width="1600" height="900" loading="lazy" alt=""><img src="../img/life-bike.webp" srcset="../img/life-bike-s.webp 800w, ../img/life-bike.webp 1600w" sizes="(max-width:800px) 100vw, 50vw" width="1600" height="900" loading="lazy" alt=""><img src="../img/life-hug.webp" srcset="../img/life-hug-s.webp 800w, ../img/life-hug.webp 1600w" sizes="(max-width:800px) 100vw, 50vw" width="1600" height="900" loading="lazy" alt=""><img src="../img/life-taxi.webp" srcset="../img/life-taxi-s.webp 800w, ../img/life-taxi.webp 1600w" sizes="(max-width:800px) 100vw, 50vw" width="1600" height="900" loading="lazy" alt=""><img src="../img/life-music.webp" srcset="../img/life-music-s.webp 800w, ../img/life-music.webp 1600w" sizes="(max-width:800px) 100vw, 50vw" width="1600" height="900" loading="lazy" alt=""><img src="../img/life-gym.webp" srcset="../img/life-gym-s.webp 800w, ../img/life-gym.webp 1600w" sizes="(max-width:800px) 100vw, 50vw" width="1600" height="900" loading="lazy" alt=""><img src="../img/life-couple.webp" srcset="../img/life-couple-s.webp 800w, ../img/life-couple.webp 1600w" sizes="(max-width:800px) 100vw, 50vw" width="1600" height="900" loading="lazy" alt=""><div class="talk"><div class="speech"><h3>住民のつぶやき</h3><output></output></div>
-<button class="sun" data-key="people.another"><svg aria-hidden="true"><use href="#i-sound"/></svg>別の声を聞く</button></div></div><div class="facts"><div>やって来て、仕事を探し、学び、恋をして、年を重ねます。</div><div>ひとりに6つの欲求があり、表情や歩き方に表れます。</div><div>この街のために作られた、彼らだけの言葉を話します。</div></div><div class="split reverse day"><div class="copy"><h2>同じ場所の一日</h2><div class="tabs">
-<button class="is-on" data-key="people.bandshell">野外音楽堂</button>
-<button data-key="people.school">学校</button>
-<button data-key="people.park">公園</button></div><div class="tabs">
-<button class="is-on" data-key="people.morning">朝</button>
-<button data-key="people.afternoon">午後</button>
-<button data-key="people.night">夜</button></div></div><div class="stage "><img class="is-on" src="../img/day-bandshell-morning.webp" srcset="../img/day-bandshell-morning-s.webp 800w, ../img/day-bandshell-morning.webp 1600w" sizes="(max-width:800px) 100vw, 50vw" width="1600" height="900" loading="lazy" alt="野外音楽堂, 朝">
-<img src="../img/day-bandshell-afternoon.webp" srcset="../img/day-bandshell-afternoon-s.webp 800w, ../img/day-bandshell-afternoon.webp 1600w" sizes="(max-width:800px) 100vw, 50vw" width="1600" height="900" loading="lazy" alt="野外音楽堂, 午後">
-<img src="../img/day-bandshell-night.webp" srcset="../img/day-bandshell-night-s.webp 800w, ../img/day-bandshell-night.webp 1600w" sizes="(max-width:800px) 100vw, 50vw" width="1600" height="900" loading="lazy" alt="野外音楽堂, 夜">
-<img src="../img/day-school-morning.webp" srcset="../img/day-school-morning-s.webp 800w, ../img/day-school-morning.webp 1600w" sizes="(max-width:800px) 100vw, 50vw" width="1600" height="900" loading="lazy" alt="学校, 朝">
-<img src="../img/day-school-afternoon.webp" srcset="../img/day-school-afternoon-s.webp 800w, ../img/day-school-afternoon.webp 1600w" sizes="(max-width:800px) 100vw, 50vw" width="1600" height="900" loading="lazy" alt="学校, 午後">
-<img src="../img/day-school-night.webp" srcset="../img/day-school-night-s.webp 800w, ../img/day-school-night.webp 1600w" sizes="(max-width:800px) 100vw, 50vw" width="1600" height="900" loading="lazy" alt="学校, 夜">
-<img src="../img/day-park-morning.webp" srcset="../img/day-park-morning-s.webp 800w, ../img/day-park-morning.webp 1600w" sizes="(max-width:800px) 100vw, 50vw" width="1600" height="900" loading="lazy" alt="公園, 朝">
-<img src="../img/day-park-afternoon.webp" srcset="../img/day-park-afternoon-s.webp 800w, ../img/day-park-afternoon.webp 1600w" sizes="(max-width:800px) 100vw, 50vw" width="1600" height="900" loading="lazy" alt="公園, 午後">
-<img src="../img/day-park-night.webp" srcset="../img/day-park-night-s.webp 800w, ../img/day-park-night.webp 1600w" sizes="(max-width:800px) 100vw, 50vw" width="1600" height="900" loading="lazy" alt="公園, 夜"></div></div></section>
-<section id="beach"><div class="heading"><h2>暮らしはビーチにある</h2><p>砕ける波、そのひとつひとつに誰かがいます。</p></div><div class="strip" tabindex="0"><figure><img src="../img/beach-surf.webp" srcset="../img/beach-surf-s.webp 800w, ../img/beach-surf.webp 1600w" sizes="(max-width:800px) 100vw, 41vw" width="1600" height="900" loading="lazy" alt="サーフィン"><figcaption>サーフィン</figcaption></figure><figure><img src="../img/beach-volley.webp" srcset="../img/beach-volley-s.webp 800w, ../img/beach-volley.webp 1600w" sizes="(max-width:800px) 100vw, 41vw" width="1600" height="900" loading="lazy" alt="バレーボール"><figcaption>バレーボール</figcaption></figure><figure><img src="../img/beach-kiosk.webp" srcset="../img/beach-kiosk-s.webp 800w, ../img/beach-kiosk.webp 1600w" sizes="(max-width:800px) 100vw, 41vw" width="1600" height="900" loading="lazy" alt="キオスク"><figcaption>キオスク</figcaption></figure><figure><img src="../img/beach-capoeira.webp" srcset="../img/beach-capoeira-s.webp 800w, ../img/beach-capoeira.webp 1600w" sizes="(max-width:800px) 100vw, 41vw" width="1600" height="900" loading="lazy" alt="カポエイラ"><figcaption>カポエイラ</figcaption></figure><figure><img src="../img/beach-castle.webp" srcset="../img/beach-castle-s.webp 800w, ../img/beach-castle.webp 1600w" sizes="(max-width:800px) 100vw, 41vw" width="1600" height="900" loading="lazy" alt="砂の城"><figcaption>砂の城</figcaption></figure><figure><img src="../img/beach-kayak.webp" srcset="../img/beach-kayak-s.webp 800w, ../img/beach-kayak.webp 1600w" sizes="(max-width:800px) 100vw, 41vw" width="1600" height="900" loading="lazy" alt="カヤック"><figcaption>カヤック</figcaption></figure><figure><img src="../img/beach-gym.webp" srcset="../img/beach-gym-s.webp 800w, ../img/beach-gym.webp 1600w" sizes="(max-width:800px) 100vw, 41vw" width="1600" height="900" loading="lazy" alt="砂の上のトレーニング"><figcaption>砂の上のトレーニング</figcaption></figure><figure><img src="../img/beach-dog.webp" srcset="../img/beach-dog-s.webp 800w, ../img/beach-dog.webp 1600w" sizes="(max-width:800px) 100vw, 41vw" width="1600" height="900" loading="lazy" alt="休暇中の犬"><figcaption>休暇中の犬</figcaption></figure><figure><img src="../img/beach-cart.webp" srcset="../img/beach-cart-s.webp 800w, ../img/beach-cart.webp 1600w" sizes="(max-width:800px) 100vw, 41vw" width="1600" height="900" loading="lazy" alt="アイスクリーム"><figcaption>アイスクリーム</figcaption></figure><figure><img src="../img/beach-boards.webp" srcset="../img/beach-boards-s.webp 800w, ../img/beach-boards.webp 1600w" sizes="(max-width:800px) 100vw, 41vw" width="1600" height="900" loading="lazy" alt="ボードのレンタル"><figcaption>ボードのレンタル</figcaption></figure></div></section>
-<section id="services"><div class="heading"><h2>街に必要なすべて</h2><p>なくてもいいけれど、欲しいものも。タップすると値段が見られます。</p></div><div class="tabs">
-<button class="is-on" data-key="services.all">すべて</button>
-<button data-key="services.care">医療・福祉</button>
-<button data-key="services.learn">教育</button>
-<button data-key="services.safe">安全</button>
-<button data-key="services.fun">娯楽</button>
-<button data-key="services.net">水道と電気</button>
-<button data-key="services.move">交通</button></div><div class="wall"><button data-building="ferriswheel" data-area="fun"><img src="../img/card-ferriswheel.webp" width="440" height="220" loading="lazy" alt=""><span>観覧車</span></button><button data-building="hospital" data-area="care"><img src="../img/card-hospital.webp" width="440" height="220" loading="lazy" alt=""><span>病院</span></button><button data-building="stadium" data-area="fun"><img src="../img/card-stadium.webp" width="440" height="220" loading="lazy" alt=""><span>スタジアム</span></button><button data-building="port" data-area="move"><img src="../img/card-port.webp" width="440" height="220" loading="lazy" alt=""><span>港</span></button><button data-building="park" data-area="fun"><img src="../img/card-park.webp" width="440" height="220" loading="lazy" alt=""><span>公園</span></button><button data-building="university" data-area="learn"><img src="../img/card-university.webp" width="440" height="220" loading="lazy" alt=""><span>大学</span></button><button data-building="windturbine" data-area="net"><img src="../img/card-windturbine.webp" width="440" height="220" loading="lazy" alt=""><span>風車</span></button><button data-building="airport" data-area="move"><img src="../img/card-airport.webp" width="440" height="220" loading="lazy" alt=""><span>空港</span></button><button data-building="firestation" data-area="safe"><img src="../img/card-firestation.webp" width="440" height="220" loading="lazy" alt=""><span>消防署</span></button><button data-building="waterpark" data-area="fun"><img src="../img/card-waterpark.webp" width="440" height="220" loading="lazy" alt=""><span>ウォーターパーク</span></button><button data-building="trainstation" data-area="move"><img src="../img/card-trainstation.webp" width="440" height="220" loading="lazy" alt=""><span>鉄道駅</span></button><button data-building="lighthouse" data-area="fun"><img src="../img/card-lighthouse.webp" width="440" height="220" loading="lazy" alt=""><span>灯台</span></button><button data-building="clinic" data-area="care"><img src="../img/card-clinic.webp" width="440" height="220" loading="lazy" alt=""><span>診療所</span></button><button data-building="emergencyunit" data-area="care"><img src="../img/card-emergencyunit.webp" width="440" height="220" loading="lazy" alt=""><span>救急拠点</span></button><button data-building="cityhall" data-area="care"><img src="../img/card-cityhall.webp" width="440" height="220" loading="lazy" alt=""><span>市庁舎</span></button><button data-building="cemetery" data-area="care"><img src="../img/card-cemetery.webp" width="440" height="220" loading="lazy" alt=""><span>墓地</span></button><button data-building="crematorium" data-area="care"><img src="../img/card-crematorium.webp" width="440" height="220" loading="lazy" alt=""><span>火葬場</span></button><button data-building="school" data-area="learn"><img src="../img/card-school.webp" width="440" height="220" loading="lazy" alt=""><span>学校</span></button><button data-building="nursery" data-area="learn"><img src="../img/card-nursery.webp" width="440" height="220" loading="lazy" alt=""><span>保育園</span></button><button data-building="technicalschool" data-area="learn"><img src="../img/card-technicalschool.webp" width="440" height="220" loading="lazy" alt=""><span>専門学校</span></button><button data-building="library" data-area="learn"><img src="../img/card-library.webp" width="440" height="220" loading="lazy" alt=""><span>図書館</span></button><button data-building="museum" data-area="learn"><img src="../img/card-museum.webp" width="440" height="220" loading="lazy" alt=""><span>博物館</span></button><button data-building="policestation" data-area="safe"><img src="../img/card-policestation.webp" width="440" height="220" loading="lazy" alt=""><span>警察署</span></button><button data-building="policepost" data-area="safe"><img src="../img/card-policepost.webp" width="440" height="220" loading="lazy" alt=""><span>交番</span></button><button data-building="lifeguardtower" data-area="safe"><img src="../img/card-lifeguardtower.webp" width="440" height="220" loading="lazy" alt=""><span>ビーチ監視塔</span></button><button data-building="funfair" data-area="fun"><img src="../img/card-funfair.webp" width="440" height="220" loading="lazy" alt=""><span>遊園地</span></button><button data-building="bandshell" data-area="fun"><img src="../img/card-bandshell.webp" width="440" height="220" loading="lazy" alt=""><span>野外音楽堂</span></button><button data-building="surfschool" data-area="fun"><img src="../img/card-surfschool.webp" width="440" height="220" loading="lazy" alt=""><span>サーフィンスクール</span></button><button data-building="skatepark" data-area="fun"><img src="../img/card-skatepark.webp" width="440" height="220" loading="lazy" alt=""><span>スケートパーク</span></button><button data-building="pier" data-area="fun"><img src="../img/card-pier.webp" width="440" height="220" loading="lazy" alt=""><span>桟橋</span></button><button data-building="balloonfield" data-area="fun"><img src="../img/card-balloonfield.webp" width="440" height="220" loading="lazy" alt=""><span>熱気球発着場</span></button><button data-building="market" data-area="fun"><img src="../img/card-market.webp" width="440" height="220" loading="lazy" alt=""><span>市場</span></button><button data-building="citysign" data-area="fun"><img src="../img/card-citysign.webp" width="440" height="220" loading="lazy" alt=""><span>街の名前の看板</span></button><button data-building="waterworks" data-area="net"><img src="../img/card-waterworks.webp" width="440" height="220" loading="lazy" alt=""><span>浄水場</span></button><button data-building="solarplant" data-area="net"><img src="../img/card-solarplant.webp" width="440" height="220" loading="lazy" alt=""><span>太陽光発電所</span></button><button data-building="gasplant" data-area="net"><img src="../img/card-gasplant.webp" width="440" height="220" loading="lazy" alt=""><span>ガス火力発電所</span></button><button data-building="riverintake" data-area="net"><img src="../img/card-riverintake.webp" width="440" height="220" loading="lazy" alt=""><span>河川ポンプ</span></button><button data-building="desalination" data-area="net"><img src="../img/card-desalination.webp" width="440" height="220" loading="lazy" alt=""><span>淡水化プラント</span></button><button data-building="sewageplant" data-area="net"><img src="../img/card-sewageplant.webp" width="440" height="220" loading="lazy" alt=""><span>下水処理場</span></button><button data-building="sewageoutfall" data-area="net"><img src="../img/card-sewageoutfall.webp" width="440" height="220" loading="lazy" alt=""><span>下水放流口</span></button><button data-building="recyclingcentre" data-area="net"><img src="../img/card-recyclingcentre.webp" width="440" height="220" loading="lazy" alt=""><span>リサイクルセンター</span></button><button data-building="landfill" data-area="net"><img src="../img/card-landfill.webp" width="440" height="220" loading="lazy" alt=""><span>ごみ埋立地</span></button><button data-building="incinerator" data-area="net"><img src="../img/card-incinerator.webp" width="440" height="220" loading="lazy" alt=""><span>ごみ焼却場</span></button><button data-building="metrostation" data-area="move"><img src="../img/card-metrostation.webp" width="440" height="220" loading="lazy" alt=""><span>地下鉄駅</span></button><button data-building="busgarage" data-area="move"><img src="../img/card-busgarage.webp" width="440" height="220" loading="lazy" alt=""><span>バス車庫</span></button></div><aside class="detail popup"><img src="../img/card-clinic.webp" width="440" height="220" loading="lazy" alt=""><div class="copy"><h3 data-name></h3><div>建設費<output></output></div><div>月あたり<output></output></div><div>雇用<output></output></div></div></aside></section>
-<section id="fire" class="split reverse"><div class="copy"><h2>大通りの火事</h2><p>警報が鳴りました。市長はあなたです。</p><div class="lines"><span class="is-on">火はひとつの部屋から、次の部屋へ。</span><span>消防車が署を出て、車の間を抜け、建物の前に止まりました。</span><span>放水開始。道路はコーンで通行止めです。</span><span>もう炎より煙のほうが多くなりました。</span><span>あと少し。</span><span>消えました。建物は直せます。近所では一週間この話でもちきりでしょう。</span></div>
-<button class="sun swap"><span>消防士を呼ぶ</span><span>もう一度</span></button></div><div class="stage "><img class="is-on" src="../img/fire-1.webp" srcset="../img/fire-1-s.webp 800w, ../img/fire-1.webp 1546w" sizes="(max-width:800px) 100vw, 60vw" width="1546" height="886" loading="lazy" alt="火はひとつの部屋から、次の部屋へ。">
-<img src="../img/fire-2.webp" srcset="../img/fire-2-s.webp 800w, ../img/fire-2.webp 1546w" sizes="(max-width:800px) 100vw, 60vw" width="1546" height="886" loading="lazy" alt="消防車が署を出て、車の間を抜け、建物の前に止まりました。">
-<img src="../img/fire-3.webp" srcset="../img/fire-3-s.webp 800w, ../img/fire-3.webp 1546w" sizes="(max-width:800px) 100vw, 60vw" width="1546" height="886" loading="lazy" alt="放水開始。道路はコーンで通行止めです。">
-<img src="../img/fire-4.webp" srcset="../img/fire-4-s.webp 800w, ../img/fire-4.webp 1546w" sizes="(max-width:800px) 100vw, 60vw" width="1546" height="886" loading="lazy" alt="もう炎より煙のほうが多くなりました。">
-<img src="../img/fire-5.webp" srcset="../img/fire-5-s.webp 800w, ../img/fire-5.webp 1546w" sizes="(max-width:800px) 100vw, 60vw" width="1546" height="886" loading="lazy" alt="あと少し。">
-<img src="../img/fire-6.webp" srcset="../img/fire-6-s.webp 800w, ../img/fire-6.webp 1546w" sizes="(max-width:800px) 100vw, 60vw" width="1546" height="886" loading="lazy" alt="消えました。建物は直せます。近所では一週間この話でもちきりでしょう。"></div></section>
-<section id="mayor" class="split"><div class="copy"><h2>1分だけ市長</h2><div class="stats"><div>資金<output>50,000</output></div><div>支持率<output>80%</output></div></div></div>
-<article class="sand"><div class="letter"><p>どれもゲームに出てくる決断です。街は選挙の日までおぼえています。</p><h3 data-question></h3><div class="answers">
-<button></button>
-<button></button>
-<button hidden></button></div><output data-result></output></div><div class="ending"><div class="lines"><span class="is-on">再選です。ビーチでお祝いしましょう。</span><span>街は別の市長を選びました。よい市長にもあることです。</span><span>アイデアより先に、資金が尽きました。</span></div></div>
-<button class="sun swap"><span>次へ</span><span>もう一度市長になる</span></button></article></section>
-<section id="more"><h2 class="heading">島にはまだまだあります</h2><div class="mosaic"><figure><img src="../img/see-machines.webp" srcset="../img/see-machines-s.webp 800w, ../img/see-machines.webp 1600w" sizes="(max-width:800px) 100vw, 42vw" width="1600" height="729" loading="lazy" alt=""><figcaption><h3>工事は目の前で</h3>ショベルカー、舗装機械、クレーン、作業員。突然現れるものはありません。</figcaption></figure><figure><img src="../img/see-farm.webp" srcset="../img/see-farm-s.webp 800w, ../img/see-farm.webp 1600w" sizes="(max-width:800px) 100vw, 42vw" width="1600" height="900" loading="lazy" alt=""><figcaption><h3>食べ物には産地がある</h3>5種類の農場、工場、そして店に品物を届けるトラック。</figcaption></figure><figure><img src="../img/see-rainbow.webp" srcset="../img/see-rainbow-s.webp 800w, ../img/see-rainbow.webp 1600w" sizes="(max-width:800px) 100vw, 42vw" width="1536" height="977" loading="lazy" alt=""><figcaption><h3>雨、嵐、そして虹</h3>水たまり、傘、水かさの増す川。</figcaption></figure><figure><img src="../img/see-night.webp" srcset="../img/see-night-s.webp 800w, ../img/see-night.webp 1600w" sizes="(max-width:800px) 100vw, 42vw" width="1600" height="702" loading="lazy" alt=""><figcaption><h3>眺めたくなる夜</h3>窓がひとつずつ灯り、警察のヘリコプターが飛んでいきます。</figcaption></figure><figure><img src="../img/see-city.webp" srcset="../img/see-city-s.webp 800w, ../img/see-city.webp 1600w" sizes="(max-width:800px) 100vw, 42vw" width="1600" height="848" loading="lazy" alt=""><figcaption><h3>本格的な市長の任期</h3>41の目標、16の法律、4年ごとの選挙。すべてなしのフリーモードもあります。</figcaption></figure><figure><img src="../img/see-water.webp" srcset="../img/see-water-s.webp 800w, ../img/see-water.webp 1600w" sizes="(max-width:800px) 100vw, 42vw" width="1546" height="977" loading="lazy" alt=""><figcaption><h3>救助ヘリコプター</h3>高層ビルへ水を運び、病人を病院へ届けます。</figcaption></figure></div></section>
-<section id="soon" class="sand"><div class="heading"><h2>今できること、これからのこと</h2><p>Seapolisは開発中です。まだダウンロードはできません。ここにある画像はゲームそのものです。</p></div><div class="lists"><div><h3>すでにゲームにあるもの</h3><ul><li>道路、街区、サービス、お金、法律、選挙</li><li>4つの時代、農場、ビーチ、鉄道、地下鉄、港、空港</li><li>自分の暮らしを持つ住民</li><li>英語とブラジルポルトガル語</li></ul></div><div><h3>これから</h3><ul><li>遊びながら学べるはじまり</li><li>自分で引くバス路線</li><li>サービスの勤務交代と、期限のある工事</li><li>普通のスマホでも軽快に、そのあとストアへ</li></ul></div></div></section>
-<section id="faq"><h2>よくある質問</h2><div><details><summary>いつ遊べますか？<svg aria-hidden="true"><use href="#i-bigger"/></svg></summary><p>日程はまだ決まっていません。本編は開発中ですが、このページのミニシティは今すぐ遊べます。</p></details><details><summary>どの環境で動きますか？<svg aria-hidden="true"><use href="#i-bigger"/></svg></summary><p>WindowsとAndroidです。</p></details><details><summary>ネット接続やアカウントは必要ですか？<svg aria-hidden="true"><use href="#i-bigger"/></svg></summary><p>いいえ。オフラインで遊べますし、登録も不要です。</p></details><details><summary>街づくりゲームは初めてですが、向いていますか？<svg aria-hidden="true"><use href="#i-bigger"/></svg></summary><p>はい。ワンクリックで街区が家や店や広場で埋まります。もっと決めたくなったら、いつでもどうぞ。</p></details><details><summary>全部自分で管理したい場合は？<svg aria-hidden="true"><use href="#i-bigger"/></svg></summary><p>33種類の道路、税金、予算、法律、都市計画、選挙、本当に流れる水と、それをためるダムがあります。</p></details><details><summary>お金の管理や選挙なしのモードはありますか？<svg aria-hidden="true"><use href="#i-bigger"/></svg></summary><p>はい、フリーモードがあります。難易度も3段階です。</p></details><details><summary>ゲームは何語に対応していますか？<svg aria-hidden="true"><use href="#i-bigger"/></svg></summary><p>現在は英語とブラジルポルトガル語です。今のところ、このサイトのほうが対応言語が多くなっています。</p></details></div></section>
-<section id="end"><img src="../img/cover.webp" srcset="../img/cover-s.webp 800w, ../img/cover.webp 2560w" sizes="100vw" width="2560" height="1440" alt="Seapolisのイラスト：砂浜と山のあいだの街"><div><h2>砂浜が待っています</h2><p>まずは1本の道路から。</p><a class="btn sun" href="#play"><svg aria-hidden="true"><use href="#i-play"/></svg>自分の街へ戻る</a></div></section></main>
-<footer><div><img src="../brand/simbolo.png" width="1024" height="1024" alt="">Praia Mar Devのゲーム</div><div><b>ゲーム</b><nav><a href="#play">プレイ</a><a href="#eras">時代</a><a href="#build">建設</a><a href="#people">住民</a><a href="#services">建物</a><a href="#faq">よくある質問</a></nav></div><div><b>その他</b><a href="#hero">ページ上部へ</a><details class="lang"><summary aria-label="言語"><svg aria-hidden="true"><use href="#i-world"/></svg>日本語<svg aria-hidden="true"><use href="#i-down"/></svg></summary><div><a lang="en" hreflang="en" href=".././">English</a><a lang="pt-BR" hreflang="pt-BR" href="../pt-br/">Português</a><a lang="es" hreflang="es" href="../es/">Español</a><a lang="fr" hreflang="fr" href="../fr/">Français</a><a lang="de" hreflang="de" href="../de/">Deutsch</a><a lang="it" hreflang="it" href="../it/">Italiano</a><a lang="ja" hreflang="ja" href="../ja/" aria-current=page>日本語</a><a lang="zh-Hans" hreflang="zh-Hans" href="../zh/">简体中文</a></div></details></div><div><b>クレジット</b><p>フォント：Barlow（Jeremy Tribby、SIL Open Font License）</p><p lang="en">3D models: Yi Tsung Lee, Comrade1280, Daniel Zhabotinsky, danilloribeiro, Joseph AYYAD, Henry S, Mily, anru97580, GerardoA400, Pia Heugel, WildMesh 3D, mousebear3, Animal Animator (<a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener">CC BY 4.0</a>, changed). Microsoft Rocketbox (MIT).</p>ミニシティのデータはあなたのブラウザの中にだけ保存されます。このページはCookieを使わず、データの収集もしません。訪問数は、個人を特定せずに集計しています。</div></footer><script>window.SITE={"lang": "ja", "base": "../", "t": {"play.title": "はじめての街を、ここで", "play.text": "このボードにあるものは、すべてゲームの中で撮影しました。道を引き、区画をひらいて、誰が越してくるか見てみましょう。", "play.start": "就任する", "play.example": "完成した街を見る", "play.street": "道路", "play.homes": "住宅", "play.shops": "お店", "play.work": "仕事", "play.services": "サービス", "play.fill": "おまかせ", "play.remove": "削除", "play.hand": "見る", "play.day": "昼", "play.night": "夜", "play.sound": "サウンド", "play.share": "街をシェア", "play.photo": "写真を保存", "play.again": "やり直す", "play.bigger": "寄る", "play.smaller": "離れる", "play.pause": "一時停止", "play.go": "続ける", "play.full": "全画面", "play.people": "住民", "play.money": "資金", "play.approval": "支持率", "play.year": "年", "play.copied": "リンクをコピーしました。開いた人はあなたの街を見られます。", "play.visitor": "{0}を訪問中。就任すると、この街で建設できます。", "play.name": "街の名前", "play.hint.street": "草地をドラッグして道路を引こう", "play.hint.homes": "次は道路のそばに家を", "play.hint.shops": "買い物をする場所が必要です", "play.hint.work": "働く場所も必要です", "play.hint.services": "足りないもの：{0}", "play.hint.grow": "建物をタップすると階を増やせます", "play.no.street": "隣に道路が必要です", "play.no.money": "資金が足りません", "play.no.room": "ここには建てられません", "play.no.era": "まだ発明されていません", "play.fill.none": "先に道路を引いてください", "play.fill.ask": "建物{0}棟、{1}", "play.yes": "建設", "play.cancel": "キャンセル", "play.floor": "階を増やす", "play.keep": "保護する：ずっと変わらない", "play.kept": "史跡", "play.demolish": "撤去", "play.lives": "ここに{0}人が住んでいる", "play.jobs": "ここで{0}人が働いている", "play.serves": "街のみんなが利用できます", "play.moved": "{0}さん一家がやってきました", "play.grew": "{0}さん一家が住んだまま、建物が高くなりました", "play.goal": "次の時代：住民{0}人", "play.goal.school": "次の時代：住民{0}人と学校", "play.goal.end": "砂浜から摩天楼へ。おめでとうございます！", "play.note": "これはほんの一部です。ゲームでは島まるごとの3Dで、街は住民8万人まで育ちます。", "need.water": "水", "need.power": "電力", "need.health": "医療", "need.school": "学校", "need.fire": "消防", "need.fun": "娯楽", "need.shops": "店", "need.work": "仕事", "eras.title": "ひとつの場所、4つの時代", "eras.text": "時をめぐろう。街は変わっても、古いものは鐘や鎧戸とともに残せます。", "eras.train": "駅", "eras.port": "港", "eras.air": "空港", "era.0": "1920年", "era.1": "1960年", "era.2": "現代", "era.3": "未来", "era.0.what": "石畳の道、荷馬車、鎧戸のある家。4階建てが空の高さ。", "era.1.what": "アスファルト、コンクリート、丸みのある車。建物は15階まで。", "era.2.what": "ガラスの高層ビルと本物の交通。街には旧市街ができました。", "era.3.what": "どの階にも庭があり、屋根が電気をつくります。", "mayor.title": "1分だけ市長", "mayor.text": "どれもゲームに出てくる決断です。街は選挙の日までおぼえています。", "mayor.cash": "資金", "mayor.mood": "支持率", "mayor.next": "次へ", "mayor.end.good": "再選です。ビーチでお祝いしましょう。", "mayor.end.bad": "街は別の市長を選びました。よい市長にもあることです。", "mayor.end.broke": "アイデアより先に、資金が尽きました。", "mayor.again": "もう一度市長になる", "end.play": "自分の街へ戻る", "card.airport": "空港", "card.balloonfield": "熱気球発着場", "card.bandshell": "野外音楽堂", "card.busgarage": "バス車庫", "card.cemetery": "墓地", "card.cityhall": "市庁舎", "card.citysign": "街の名前の看板", "card.clinic": "診療所", "card.crematorium": "火葬場", "card.desalination": "淡水化プラント", "card.emergencyunit": "救急拠点", "card.ferriswheel": "観覧車", "card.firestation": "消防署", "card.funfair": "遊園地", "card.gasplant": "ガス火力発電所", "card.hospital": "病院", "card.incinerator": "ごみ焼却場", "card.landfill": "ごみ埋立地", "card.library": "図書館", "card.lifeguardtower": "ビーチ監視塔", "card.lighthouse": "灯台", "card.market": "市場", "card.metrostation": "地下鉄駅", "card.museum": "博物館", "card.nursery": "保育園", "card.park": "公園", "card.pier": "桟橋", "card.policepost": "交番", "card.policestation": "警察署", "card.port": "港", "card.recyclingcentre": "リサイクルセンター", "card.riverintake": "河川ポンプ", "card.school": "学校", "card.sewageoutfall": "下水放流口", "card.sewageplant": "下水処理場", "card.skatepark": "スケートパーク", "card.solarplant": "太陽光発電所", "card.stadium": "スタジアム", "card.surfschool": "サーフィンスクール", "card.technicalschool": "専門学校", "card.trainstation": "鉄道駅", "card.university": "大学", "card.waterpark": "ウォーターパーク", "card.waterworks": "浄水場", "card.windturbine": "風車", "say.hello.1": "靴下をくわえた茶色い犬を見たら、その靴下は私のです。犬も私のです。", "say.hello.3": "{0}で誰かがトランペットを練習中。私たちはみんな忍耐を練習中。", "say.hello.4": "{0}のお隣さんはシャワーで歌います。昨日はリクエストも受けていました。", "say.hello.7": "祖母がまたドミノで勝ちました。市は祖母にお金を借りるといいです。", "say.love.0": "週末だけのつもりで{2}に来ました。3年前の話です。", "say.love.2": "首都へ引っ越すつもりでした。それから窓の外を見ました。", "say.jam.1": "{0}。カタツムリが追い越して、謝っていく唯一の道。", "say.jam.3": "若いころに家を出ました。まだ{0}にいます。", "say.morning.1": "ビーチを走りました。いえ、歩きました。いえ、座りました。", "say.night.0": "バルコニーから見る街は、誰かがこぼしたひと握りの星のよう。", "say.night.3": "ベッドで海の音が聞こえます。夫よりいびきが静かです。", "say.sunset.0": "ビーチのみんなが夕日に拍手しました。アンコールはありませんでした。", "say.sunset.2": "知らない者どうしが、ひとつのパラソルで夕日を見ていました。もう結婚式の計画をしています。", "say.tourists.0": "観光客にビーチへの道を聞かれました。そこはビーチでした。", "say.works.2": "{0}で毎日ショベルカーを眺めている人がいます。私です。", "say.ferriswheel.0": "観覧車のてっぺんで5分止まりました。もう一度止まりたくて、また払いました。", "say.lighthouse.0": "灯台が毎晩ウインクしてきます。本気みたいです。", "say.surfschool.1": "私のサーフィンの先生は8歳で、とても厳しいです。", "say.market.0": "レモンを1個買いに市場へ。袋を11個持って帰りました。", "say.kiosk.1": "キオスクでパイを頼みました。カモメが半分頼みました。", "say.school.2": "娘に7かける8を聞かれました。市長、先生が必要です。急いで。", "say.dry.0": "蛇口をひねったら、ため息が出ました。", "say.dark.1": "{0}が停電です。スマホは残り3%。私の物語を語り継いでください。", "say.green.1": "公園でリスにサンドイッチを取られました。今週いちばんの日です。", "say.green.2": "公園のおじいさんたちは、火曜から同じ勝負を続けています。", "say.bus.0": "バスが時間どおりに来ました。心の準備ができていませんでした。", "say.doctor.2": "私の番号は214。今呼ばれているのは9番です。", "say.parks.0": "うちの犬は{0}の街灯を全部見ました。木を1本欲しがっています。", "say.heritage.0": "{0}の古い家は祖母より年上ですが、祖母ほどきしみません。", "say.age.old.0": "{0}を自動車が走りました！馬は平気でした。私は逃げました。", "say.age.old.3": "いつか10階建てができるそうです。誰がそんなに階段を上るのでしょう。", "say.age.modern.3": "お隣のテレビの視聴者は12人。7人はうちの家族です。", "say.age.today.0": "うちの近所には古いパン屋が1軒と、古いふりをしたカフェが3軒あります。", "say.age.future.0": "うちの屋根は使う以上に電気をつくります。やっと家に働き者が。", "say.age.future.1": "うちのビルには公園より木があります。管理人はツグミです。", "say.police.2": "「猛犬注意」の看板を出したら、看板を盗まれました。", "say.jobless.0": "毎日履歴書を送っています。ここには仕事がありません。", "event.festival": "夏祭り", "event.festival.body": "音楽フェスが{0}のビーチで開催を希望しています。ステージ代は誰が払いますか？", "event.festival.pay": "市が払い、警備もつける", "event.festival.allow": "自費なら開催してよい", "event.festival.refuse": "ここではだめ", "event.storm": "海岸の嵐", "event.storm.body": "嵐が{0}じゅうの屋根や木や街灯を壊しています。", "event.storm.repair": "すぐに全部直す", "event.storm.half": "ひどいところだけ直す", "event.storm.nothing": "各自で直してもらう", "event.heritage": "旧市街", "event.heritage.body": "開発業者は{0}の最初の家々を建て替えたいと言い、歴史家は残したいと言っています。", "event.heritage.protect": "家を守る", "event.heritage.build": "建て替えを認める", "event.film": "カメラ、アクション！", "event.film.body": "映画会社が大通りでカーチェイスを撮影したいそうです。", "event.film.close": "高い料金で大通りを閉鎖する", "event.film.share": "安くするかわりに街の名前を出す", "event.film.refuse": "お断りする", "event.newcomers": "向かってくる家族たち", "event.newcomers.body": "隣の街で工場が閉まりました。多くの家族が{0}でやり直したいと願っています。", "event.newcomers.welcome": "最初の数か月を支援する", "event.newcomers.usual": "来る人は歓迎する", "event.mall": "ショッピングモール", "event.mall.body": "大きなショッピングモールが開業を望んでいます。小さな店は心配しています。", "event.mall.allow": "開業を認める", "event.mall.protect": "小さい店を守る", "event.oil": "ビーチに油", "event.oil.body": "沖で船から油が漏れ、ビーチに届きました。", "event.oil.clean": "業者にすべて清掃してもらう", "event.oil.volunteers": "手袋をしたボランティアに頼む", "event.heat": "猛暑", "event.heat.body": "40℃の日が続いています。誰もが水と電気を多く使っています。", "event.heat.ask": "節水・節電を呼びかける", "event.heat.enjoy": "夏を楽しんでもらう", "event.cruise": "水平線のクルーズ船", "event.cruise.body": "クルーズ会社が、これからの夏に{0}へ寄港したいそうです。", "event.cruise.pier": "桟橋を建てる", "event.cruise.boats": "小舟だけビーチへ通す", "event.cruise.refuse": "海をそっとしておく", "event.champions": "優勝だ！", "event.champions.body": "学校のチームが大会で優勝しました。", "event.champions.parade": "ビーチ沿いのパレード", "event.champions.thanks": "握手と記念写真", "play.demand": "住民が求めるもの", "play.tools": "ツール", "play.close": "閉じる", "play.month": "毎月", "play.visit": "街を訪れる", "mayor.day": "決断 {0}/{1}", "say.streets": "ヤシ通り|灯台通り|港大通り|貝がら通り"}, "cards": {"clinic": [90000, 6000, 24], "hospital": [620000, 38000, 260], "emergencyunit": [230000, 15000, 90], "cityhall": [240000, 9000, 60], "cemetery": [85000, 2400, 9], "crematorium": [260000, 8000, 18], "school": [160000, 10000, 45], "nursery": [75000, 5000, 22], "technicalschool": [290000, 17000, 75], "library": [210000, 9000, 26], "university": [1150000, 56000, 420], "museum": [540000, 11000, 60], "firestation": [140000, 8000, 30], "policestation": [120000, 8000, 35], "policepost": [34000, 2600, 8], "lifeguardtower": [14000, 900, 4], "park": [45000, 1200, 4], "ferriswheel": [420000, 7000, 24], "stadium": [2300000, 32000, 210], "waterpark": [780000, 19000, 95], "funfair": [690000, 16000, 80], "bandshell": [230000, 6000, 20], "surfschool": [48000, 2000, 8], "skatepark": [65000, 1400, 3], "pier": [380000, 6500, 22], "balloonfield": [190000, 4200, 14], "lighthouse": [170000, 1800, 5], "market": [280000, 5200, 40], "citysign": [26000, 400, 1], "waterworks": [180000, 7000, 18], "windturbine": [70000, 1500, 2], "solarplant": [95000, 2200, 6], "gasplant": [420000, 27000, 60], "riverintake": [75000, 3000, 8], "desalination": [380000, 20000, 26], "sewageplant": [210000, 8000, 20], "sewageoutfall": [30000, 800, 2], "recyclingcentre": [130000, 8000, 28], "landfill": [60000, 3000, 12], "incinerator": [380000, 17000, 45], "trainstation": [240000, 8500, 26], "metrostation": [520000, 14000, 34], "busgarage": [150000, 9000, 42], "port": [980000, 21000, 180], "airport": [2600000, 46000, 420]}}</script><script src="../js/city.js"></script><script src="../js/site.js"></script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "d696d69dba3743ba9cdd45cf48d36708"}'></script>
-</body></html>
+<section id="hero">
+<figure class="film" data-film="hero" >
+<img src="../film/hero.webp" width="1280" height="720" alt="あなたは海辺の街の市長。住民みんなに、それぞれの人生があります。" fetchpriority="high">
+<figcaption>
+<div class="pitch">
+<svg class="icon i-sun" aria-hidden="true"><use href="#i-sun"/></svg>
+<h1>砂浜から、摩天楼へ</h1>
+<p>あなたは海辺の街の市長。住民みんなに、それぞれの人生があります。</p>
+<a class="cta" href="#play"><svg class="icon i-play" aria-hidden="true"><use href="#i-play"/></svg>遊び方を見る</a>
+<small><svg class="icon i-windows" aria-hidden="true"><use href="#i-windows"/></svg><svg class="icon i-android" aria-hidden="true"><use href="#i-android"/></svg>WindowsとAndroid向けに開発中</small>
+</div>
+<div class="real"><svg class="icon i-film" aria-hidden="true"><use href="#i-film"/></svg>このページの動画は、すべてゲームの中で撮影しました。</div>
+<a class="more" href="#life" aria-label="住民"><svg class="icon i-down" aria-hidden="true"><use href="#i-down"/></svg></a></figcaption>
+<div class="controls"><button class="film-toggle"><span><svg class="icon i-play" aria-hidden="true"><use href="#i-play"/></svg><span class="sr">再生</span></span><span><svg class="icon i-pause" aria-hidden="true"><use href="#i-pause"/></svg><span class="sr">一時停止</span></span></button><button class="film-large" aria-label="大画面で見る"><svg class="icon i-large" aria-hidden="true"><use href="#i-large"/></svg></button></div>
+</figure>
+</section>
+<section id="life">
+<div class="intro"><h2>ここでは誰もが主人公</h2><p>通りを歩く人をタップすれば、どんな人かわかります。そのまま後をついていこう。</p></div>
+<figure class="film" data-film="person" >
+<img src="../film/person.webp" width="1280" height="720" alt="ここでは誰もが主人公" loading="lazy">
+<figcaption><span class="sr">ここでは誰もが主人公</span></figcaption>
+<div class="controls"><button class="film-toggle"><span><svg class="icon i-play" aria-hidden="true"><use href="#i-play"/></svg><span class="sr">再生</span></span><span><svg class="icon i-pause" aria-hidden="true"><use href="#i-pause"/></svg><span class="sr">一時停止</span></span></button><button class="film-large" aria-label="大画面で見る"><svg class="icon i-large" aria-hidden="true"><use href="#i-large"/></svg></button></div>
+</figure>
+<ol class="marks">
+<li data-at="0" class="is-on">名前、年齢、そして気分</li>
+<li data-at="0.25">家と仕事、出たり入ったりするお金</li>
+<li data-at="0.5">いま考えていること</li>
+<li data-at="0.75">Follow を押すと、カメラが一緒に歩く</li>
+</ol>
+<aside><h3><svg class="icon i-chat" aria-hidden="true"><use href="#i-chat"/></svg>街で聞いたひとこと</h3><blockquote aria-live="polite">靴下をくわえた茶色い犬を見たら、その靴下は私のです。犬も私のです。</blockquote><button class="another"><svg class="icon i-again" aria-hidden="true"><use href="#i-again"/></svg>もうひとつ</button></aside>
+</section>
+<section id="wall">
+<div class="intro"><h2>立ち止まって眺めよう</h2><p>市長のいちばんの楽しみは、しばらく何もしないこと。</p></div>
+<div class="mosaic">
+<figure class="film" data-film="street" >
+<img src="../film/street.webp" width="1280" height="720" alt="買い物をする人たち" loading="lazy">
+<figcaption>買い物をする人たち</figcaption>
+<div class="controls"><button class="film-toggle"><span><svg class="icon i-play" aria-hidden="true"><use href="#i-play"/></svg><span class="sr">再生</span></span><span><svg class="icon i-pause" aria-hidden="true"><use href="#i-pause"/></svg><span class="sr">一時停止</span></span></button><button class="film-large" aria-label="大画面で見る"><svg class="icon i-large" aria-hidden="true"><use href="#i-large"/></svg></button></div>
+</figure>
+<figure class="film" data-film="dinner" >
+<img src="../film/dinner.webp" width="1280" height="720" alt="外で夕ごはん" loading="lazy">
+<figcaption>外で夕ごはん</figcaption>
+<div class="controls"><button class="film-toggle"><span><svg class="icon i-play" aria-hidden="true"><use href="#i-play"/></svg><span class="sr">再生</span></span><span><svg class="icon i-pause" aria-hidden="true"><use href="#i-pause"/></svg><span class="sr">一時停止</span></span></button><button class="film-large" aria-label="大画面で見る"><svg class="icon i-large" aria-hidden="true"><use href="#i-large"/></svg></button></div>
+</figure>
+<figure class="film" data-film="surf" >
+<img src="../film/surf.webp" width="1280" height="720" alt="どの波にもサーファー" loading="lazy">
+<figcaption>どの波にもサーファー</figcaption>
+<div class="controls"><button class="film-toggle"><span><svg class="icon i-play" aria-hidden="true"><use href="#i-play"/></svg><span class="sr">再生</span></span><span><svg class="icon i-pause" aria-hidden="true"><use href="#i-pause"/></svg><span class="sr">一時停止</span></span></button><button class="film-large" aria-label="大画面で見る"><svg class="icon i-large" aria-hidden="true"><use href="#i-large"/></svg></button></div>
+</figure>
+<figure class="film" data-film="football" >
+<img src="../film/football.webp" width="1280" height="720" alt="砂浜でサッカー" loading="lazy">
+<figcaption>砂浜でサッカー</figcaption>
+<div class="controls"><button class="film-toggle"><span><svg class="icon i-play" aria-hidden="true"><use href="#i-play"/></svg><span class="sr">再生</span></span><span><svg class="icon i-pause" aria-hidden="true"><use href="#i-pause"/></svg><span class="sr">一時停止</span></span></button><button class="film-large" aria-label="大画面で見る"><svg class="icon i-large" aria-hidden="true"><use href="#i-large"/></svg></button></div>
+</figure>
+<figure class="film" data-film="capoeira" >
+<img src="../film/capoeira.webp" width="1280" height="720" alt="カポエイラ" loading="lazy">
+<figcaption>カポエイラ</figcaption>
+<div class="controls"><button class="film-toggle"><span><svg class="icon i-play" aria-hidden="true"><use href="#i-play"/></svg><span class="sr">再生</span></span><span><svg class="icon i-pause" aria-hidden="true"><use href="#i-pause"/></svg><span class="sr">一時停止</span></span></button><button class="film-large" aria-label="大画面で見る"><svg class="icon i-large" aria-hidden="true"><use href="#i-large"/></svg></button></div>
+</figure>
+<figure class="film" data-film="kiosk" >
+<img src="../film/kiosk.webp" width="1280" height="720" alt="海の家" loading="lazy">
+<figcaption>海の家</figcaption>
+<div class="controls"><button class="film-toggle"><span><svg class="icon i-play" aria-hidden="true"><use href="#i-play"/></svg><span class="sr">再生</span></span><span><svg class="icon i-pause" aria-hidden="true"><use href="#i-pause"/></svg><span class="sr">一時停止</span></span></button><button class="film-large" aria-label="大画面で見る"><svg class="icon i-large" aria-hidden="true"><use href="#i-large"/></svg></button></div>
+</figure>
+<figure class="film" data-film="rain" >
+<img src="../film/rain.webp" width="1280" height="720" alt="傘がひらく" loading="lazy">
+<figcaption>傘がひらく</figcaption>
+<div class="controls"><button class="film-toggle"><span><svg class="icon i-play" aria-hidden="true"><use href="#i-play"/></svg><span class="sr">再生</span></span><span><svg class="icon i-pause" aria-hidden="true"><use href="#i-pause"/></svg><span class="sr">一時停止</span></span></button><button class="film-large" aria-label="大画面で見る"><svg class="icon i-large" aria-hidden="true"><use href="#i-large"/></svg></button></div>
+</figure>
+<figure class="film" data-film="party" >
+<img src="../film/party.webp" width="1280" height="720" alt="浜辺の花火" loading="lazy">
+<figcaption>浜辺の花火</figcaption>
+<div class="controls"><button class="film-toggle"><span><svg class="icon i-play" aria-hidden="true"><use href="#i-play"/></svg><span class="sr">再生</span></span><span><svg class="icon i-pause" aria-hidden="true"><use href="#i-pause"/></svg><span class="sr">一時停止</span></span></button><button class="film-large" aria-label="大画面で見る"><svg class="icon i-large" aria-hidden="true"><use href="#i-large"/></svg></button></div>
+</figure>
+</div>
+</section>
+
+<section id="play">
+<div class="intro"><h2>こうやって遊ぶ</h2><p>指して、クリックして、完成。値段はいつも先に出ます。</p></div>
+<div class="tabs" role="group" aria-label="こうやって遊ぶ">
+<button data-tab="draw" aria-pressed="true" class="is-on"><svg class="icon i-draw" aria-hidden="true"><use href="#i-draw"/></svg>道路を引く</button>
+<button data-tab="join" aria-pressed="false"><svg class="icon i-join" aria-hidden="true"><use href="#i-join"/></svg>ジャンクションを作る</button>
+<button data-tab="pull" aria-pressed="false"><svg class="icon i-pull" aria-hidden="true"><use href="#i-pull"/></svg>道路を動かす</button>
+<button data-tab="fill" aria-pressed="false"><svg class="icon i-fill" aria-hidden="true"><use href="#i-fill"/></svg>街区を埋める</button>
+</div>
+<div class="panels">
+<div class="panel is-on" data-tab="draw">
+<figure class="film" data-film="draw" >
+<img src="../film/draw.webp" width="1280" height="720" alt="道路を引く" loading="lazy">
+<figcaption><span class="sr">道路を引く</span></figcaption>
+<div class="controls"><button class="film-toggle"><span><svg class="icon i-play" aria-hidden="true"><use href="#i-play"/></svg><span class="sr">再生</span></span><span><svg class="icon i-pause" aria-hidden="true"><use href="#i-pause"/></svg><span class="sr">一時停止</span></span></button><button class="film-large" aria-label="大画面で見る"><svg class="icon i-large" aria-hidden="true"><use href="#i-large"/></svg></button></div>
+</figure>
+<ol class="steps">
+<li data-at="0.000" class="is-on" style="--progress:57%"><button>33種類の道路からひとつ選ぶ</button></li>
+<li data-at="0.333"><button>指してクリック。まっすぐでも、カーブでも</button></li>
+<li data-at="0.667"><button>重機と作業員が目の前で工事</button></li>
+</ol>
+</div>
+<div class="panel" data-tab="join">
+<figure class="film" data-film="join" >
+<img src="../film/join.webp" width="1280" height="720" alt="ジャンクションを作る" loading="lazy">
+<figcaption><span class="sr">ジャンクションを作る</span></figcaption>
+<div class="controls"><button class="film-toggle"><span><svg class="icon i-play" aria-hidden="true"><use href="#i-play"/></svg><span class="sr">再生</span></span><span><svg class="icon i-pause" aria-hidden="true"><use href="#i-pause"/></svg><span class="sr">一時停止</span></span></button><button class="film-large" aria-label="大画面で見る"><svg class="icon i-large" aria-hidden="true"><use href="#i-large"/></svg></button></div>
+</figure>
+<ol class="steps">
+<li data-at="0.000" class="is-on" style="--progress:57%"><button>高速道路をまたぐと、橋が自動でかかる</button></li>
+<li data-at="0.333"><button>Junction を押して、交差する場所を指す</button></li>
+<li data-at="0.667"><button>ワンクリックでランプが完成</button></li>
+</ol>
+</div>
+<div class="panel" data-tab="pull">
+<figure class="film" data-film="pull" >
+<img src="../film/pull.webp" width="1280" height="720" alt="道路を動かす" loading="lazy">
+<figcaption><span class="sr">道路を動かす</span></figcaption>
+<div class="controls"><button class="film-toggle"><span><svg class="icon i-play" aria-hidden="true"><use href="#i-play"/></svg><span class="sr">再生</span></span><span><svg class="icon i-pause" aria-hidden="true"><use href="#i-pause"/></svg><span class="sr">一時停止</span></span></button><button class="film-large" aria-label="大画面で見る"><svg class="icon i-large" aria-hidden="true"><use href="#i-large"/></svg></button></div>
+</figure>
+<ol class="steps">
+<li data-at="0.000" class="is-on" style="--progress:57%"><button>Move を押して、道路をつかむ</button></li>
+<li data-at="0.333"><button>好きなところまで引っぱる</button></li>
+<li data-at="0.667"><button>家も一緒についてくる</button></li>
+</ol>
+</div>
+<div class="panel" data-tab="fill">
+<figure class="film" data-film="fill" >
+<img src="../film/fill.webp" width="1280" height="720" alt="街区を埋める" loading="lazy">
+<figcaption><span class="sr">街区を埋める</span></figcaption>
+<div class="controls"><button class="film-toggle"><span><svg class="icon i-play" aria-hidden="true"><use href="#i-play"/></svg><span class="sr">再生</span></span><span><svg class="icon i-pause" aria-hidden="true"><use href="#i-pause"/></svg><span class="sr">一時停止</span></span></button><button class="film-large" aria-label="大画面で見る"><svg class="icon i-large" aria-hidden="true"><use href="#i-large"/></svg></button></div>
+</figure>
+<ol class="steps">
+<li data-at="0.000" class="is-on" style="--progress:57%"><button>Zones を押して、次に Fill</button></li>
+<li data-at="0.333"><button>指すと、計画と値段が出る</button></li>
+<li data-at="0.667"><button>決定して、街ができるのを眺める</button></li>
+</ol>
+</div>
+</div>
+</section>
+<section id="tower">
+<div class="intro"><h2>何もかも、ちゃんと建てる</h2><p>ショベルカー、クレーン、足場、作業員。速さはあなた次第。ドラッグしてみて。</p></div>
+<figure class="film hand" data-film="tower" >
+<img src="../film/tower.webp" width="1280" height="720" alt="何もかも、ちゃんと建てる" loading="lazy">
+<figcaption><div class="rail"><input type="range" class="scrub" min="0" max="1000" value="350" aria-label="ドラッグで時間を進める"></div></figcaption>
+<div class="controls"><button class="film-toggle"><span><svg class="icon i-play" aria-hidden="true"><use href="#i-play"/></svg><span class="sr">再生</span></span><span><svg class="icon i-pause" aria-hidden="true"><use href="#i-pause"/></svg><span class="sr">一時停止</span></span></button><button class="film-large" aria-label="大画面で見る"><svg class="icon i-large" aria-hidden="true"><use href="#i-large"/></svg></button></div>
+</figure>
+</section>
+<section id="alone" class="panorama">
+<figure class="film hand" data-film="alone" >
+<img src="../film/alone.webp" width="1280" height="720" alt="街にまかせてもいい" loading="lazy">
+<figcaption><div class="intro"><h2>街にまかせてもいい</h2><p>道路を引いたら、あとは座って見るだけ。街が区画を開き、家を建て、人でいっぱいになります。</p></div><div class="rail"><input type="range" class="scrub" min="0" max="1000" value="350" aria-label="ドラッグで時間を進める"></div></figcaption>
+<div class="controls"><button class="film-toggle"><span><svg class="icon i-play" aria-hidden="true"><use href="#i-play"/></svg><span class="sr">再生</span></span><span><svg class="icon i-pause" aria-hidden="true"><use href="#i-pause"/></svg><span class="sr">一時停止</span></span></button><button class="film-large" aria-label="大画面で見る"><svg class="icon i-large" aria-hidden="true"><use href="#i-large"/></svg></button></div>
+</figure>
+</section>
+<section id="eras">
+<div class="intro"><h2>同じ街角、四つの時代</h2><p>望むなら、古い家を高層ビルの間に残せます。</p></div>
+<div class="comparison" style="--split:48%">
+<figure class="film is-on" data-film="era-old" data-era="0">
+<img src="../film/era-old.webp" width="1280" height="720" alt="荷車とよろい戸。建物は四階まで。" loading="lazy">
+<figcaption><span class="sr">1920年</span></figcaption>
+<div class="controls"><button class="film-toggle"><span><svg class="icon i-play" aria-hidden="true"><use href="#i-play"/></svg><span class="sr">再生</span></span><span><svg class="icon i-pause" aria-hidden="true"><use href="#i-pause"/></svg><span class="sr">一時停止</span></span></button><button class="film-large" aria-label="大画面で見る"><svg class="icon i-large" aria-hidden="true"><use href="#i-large"/></svg></button></div>
+</figure>
+<figure class="film neighbour" data-film="era-modern" data-era="1" inert>
+<img src="../film/era-modern.webp" width="1280" height="720" alt="丸い車、コンクリート、最初の高い建物。" loading="lazy">
+<figcaption><span class="sr">1960年</span></figcaption>
+<div class="controls"><button class="film-toggle"><span><svg class="icon i-play" aria-hidden="true"><use href="#i-play"/></svg><span class="sr">再生</span></span><span><svg class="icon i-pause" aria-hidden="true"><use href="#i-pause"/></svg><span class="sr">一時停止</span></span></button><button class="film-large" aria-label="大画面で見る"><svg class="icon i-large" aria-hidden="true"><use href="#i-large"/></svg></button></div>
+</figure>
+<figure class="film" data-film="era-today" data-era="2" inert>
+<img src="../film/era-today.webp" width="1280" height="720" alt="ガラスと渋滞、そして自慢の旧市街。" loading="lazy">
+<figcaption><span class="sr">現代</span></figcaption>
+<div class="controls"><button class="film-toggle"><span><svg class="icon i-play" aria-hidden="true"><use href="#i-play"/></svg><span class="sr">再生</span></span><span><svg class="icon i-pause" aria-hidden="true"><use href="#i-pause"/></svg><span class="sr">一時停止</span></span></button><button class="film-large" aria-label="大画面で見る"><svg class="icon i-large" aria-hidden="true"><use href="#i-large"/></svg></button></div>
+</figure>
+<figure class="film" data-film="era-future" data-era="3" inert>
+<img src="../film/era-future.webp" width="1280" height="720" alt="壁には庭、屋根では発電。" loading="lazy">
+<figcaption><span class="sr">未来</span></figcaption>
+<div class="controls"><button class="film-toggle"><span><svg class="icon i-play" aria-hidden="true"><use href="#i-play"/></svg><span class="sr">再生</span></span><span><svg class="icon i-pause" aria-hidden="true"><use href="#i-pause"/></svg><span class="sr">一時停止</span></span></button><button class="film-large" aria-label="大画面で見る"><svg class="icon i-large" aria-hidden="true"><use href="#i-large"/></svg></button></div>
+</figure>
+<label class="divider"><input type="range" min="0" max="100" value="48" aria-label="ドラッグで時間を進める"><span><svg class="icon i-drag" aria-hidden="true"><use href="#i-drag"/></svg></span></label>
+</div>
+<div class="tabs" role="group" aria-label="同じ街角、四つの時代">
+<button data-era="0" aria-pressed="true" class="is-on">1920年</button>
+<button data-era="1" aria-pressed="false">1960年</button>
+<button data-era="2" aria-pressed="false">現代</button>
+<button data-era="3" aria-pressed="false">未来</button>
+</div>
+<div class="era-caption">
+<p data-era="0" class="is-on">荷車とよろい戸。建物は四階まで。</p>
+<p data-era="1">丸い車、コンクリート、最初の高い建物。</p>
+<p data-era="2">ガラスと渋滞、そして自慢の旧市街。</p>
+<p data-era="3">壁には庭、屋根では発電。</p>
+</div>
+</section>
+<section id="day" class="panorama">
+<figure class="film hand" data-film="day" >
+<img src="../film/day.webp" width="1280" height="720" alt="一日まるごと、手の中に" loading="lazy">
+<figcaption><div class="intro"><h2>一日まるごと、手の中に</h2><p>窓の明かりがひとつずつ灯ります。太陽をドラッグ。</p></div><div class="rail"><input type="range" class="scrub" min="0" max="1000" value="350" aria-label="ドラッグで時間を進める"></div></figcaption>
+<div class="controls"><button class="film-toggle"><span><svg class="icon i-play" aria-hidden="true"><use href="#i-play"/></svg><span class="sr">再生</span></span><span><svg class="icon i-pause" aria-hidden="true"><use href="#i-pause"/></svg><span class="sr">一時停止</span></span></button><button class="film-large" aria-label="大画面で見る"><svg class="icon i-large" aria-hidden="true"><use href="#i-large"/></svg></button></div>
+</figure>
+</section>
+<section id="traffic">
+<figure class="film" data-film="traffic" >
+<img src="../film/traffic.webp" width="1280" height="720" alt="行き先のある車たち" loading="lazy">
+<figcaption><div class="intro"><h2>行き先のある車たち</h2><p>どの車も、どこかの玄関を出て別の玄関へ向かいます。信号が通りを見守ります。</p></div></figcaption>
+<div class="controls"><button class="film-toggle"><span><svg class="icon i-play" aria-hidden="true"><use href="#i-play"/></svg><span class="sr">再生</span></span><span><svg class="icon i-pause" aria-hidden="true"><use href="#i-pause"/></svg><span class="sr">一時停止</span></span></button><button class="film-large" aria-label="大画面で見る"><svg class="icon i-large" aria-hidden="true"><use href="#i-large"/></svg></button></div>
+</figure>
+</section>
+<section id="fire">
+<div class="intro"><h2>困ったことは、目に見える</h2><p>火は部屋から部屋へ。消防車が車の間を抜け、建物の前に止まり、ホースをのばします。</p></div>
+<figure class="film" data-film="fire" >
+<img src="../film/fire.webp" width="1280" height="720" alt="困ったことは、目に見える" loading="lazy">
+<figcaption><span class="sr">困ったことは、目に見える</span></figcaption>
+<div class="controls"><button class="film-toggle"><span><svg class="icon i-play" aria-hidden="true"><use href="#i-play"/></svg><span class="sr">再生</span></span><span><svg class="icon i-pause" aria-hidden="true"><use href="#i-pause"/></svg><span class="sr">一時停止</span></span></button><button class="film-large" aria-label="大画面で見る"><svg class="icon i-large" aria-hidden="true"><use href="#i-large"/></svg></button></div>
+</figure>
+</section>
+<section id="rule">
+<div class="intro"><h2>数字が見たいときも、ちゃんとある</h2><p>これはゲームの中の街ポルト・アズール、18年間の毎月の記録です。グラフをなぞってみて。</p></div>
+<div class="tabs" role="group" aria-label="数字が見たいときも、ちゃんとある">
+<button data-metric="residents" aria-pressed="true" class="is-on">住民</button>
+<button data-metric="money" aria-pressed="false">収入と支出</button>
+<button data-metric="approval" aria-pressed="false">支持率</button>
+<button data-metric="traffic" aria-pressed="false">交通</button>
+<button data-metric="visitors" aria-pressed="false">来訪者</button>
+</div>
+<div class="readout">
+<div><strong class="now">10,718</strong> <span class="year" data-format="{0}年目">18年目</span></div>
+<div class="why">
+<p data-metric="residents" data-value="10,718" class="is-on">家が増えれば人も増える。土地が埋まると伸びはゆるやかに。</p>
+<p data-metric="money" data-value="">税率も、各サービスの予算も、決めるのはあなた。</p>
+<p data-metric="approval" data-value="" data-line="M90 171.4 105 152.7 120 157.8 135 132.3 150 123.8 165 124.65 180 149.3 195 143.35 210 154.4 225 133.15 240 135.7 255 107.65 270 96.6 285 99.15 300 125.5 315 121.25 330 134 345 150.15 360 190.1 375 199.45 390 225.8 405 212.2 420 222.4 435 202 450 198.6 465 181.6 480 188.4 495 164.6 510 157.8 525 156.1 540 176.88 555 169.7 570 176.88 585 160.35 600 166.3 615 141.65 630 134 645 135.7 660 161.2 675 156.1 690 168 705 159.5 720 174.8 735 159.5 750 161.2 765 140.8 780 144.2 795 117 810 106.8 825 95.75 840 108.5 855 90.65 870 89.8 885 87.25 900 108.5 915 99.15 930 106.8 945 108.5 960 134 975 128.9 990 140.8 1005 141.65 1020 166.3 1035 160.35 1050 171.4 1065 153.55 1080 159.5 1095 134.85 1110 127.2 1125 124.65 1140 145.9 1155 136.55 1170 144.2">半分を切ると、次の選挙で負けるかもしれません。</p>
+<p data-metric="traffic" data-value="" data-line="M90 45.6 105 40.5 120 59.2 135 47.3 150 52.4 165 47.3 180 66 195 54.1 210 59.2 225 50.7 240 66 255 50.7 270 52.4 285 55.8 300 83 315 79.6 330 93.2 345 88.95 360 108.5 375 97.45 390 103.4 405 94.05 420 108.5 435 92.35 450 93.2 465 93.2 480 117 495 110.2 510 120.4 525 117.85 540 139.1 555 129.75 570 137.4 585 126.35 600 139.1 615 121.25 630 120.4 645 123.8 660 151 675 147.6 690 161.2 705 150.15 720 162.9 735 145.05 750 144.2 765 139.95 780 159.5 795 148.45 810 154.4 825 151.85 840 173.1 855 163.75 870 171.4 885 160.35 900 173.1 915 155.25 930 154.4 945 156.95 960 183.3 975 179.05 990 191.8 1005 183.3 1020 198.6 1035 183.3 1050 185 1065 176.5 1080 191.8 1095 176.5 1110 176.88 1125 174.8 1140 195.2 1155 185 1170 191.8">100%なら道はすいています。街が混むと下がります。</p>
+<p data-metric="visitors" data-value="" data-line="M90 351.6 105 349.93 120 346.23 135 336.2 150 327.8 165 339.63 180 347.04 195 340.75 210 338 225 333.24 240 325.08 255 306.38 270 290.4 285 312.64 300 326.71 315 315.49 330 310.8 345 311.75 360 306.58 375 282.44 390 263.2 405 290.3 420 306.52 435 289.01 450 280.2 465 282.48 480 275.58 495 240.22 510 212.2 525 243.21 540 258.24 555 223.73 570 202 585 224.1 600 229.2 615 181.6 630 147.6 645 203.22 660 236.41 675 200.03 690 181.6 705 206.28 720 211.93 735 158.55 750 120.4 765 162.36 780 179.15 795 117.95 810 76.88 825 149.74 840 193.08 855 144.93 870 120.4 885 168.99 900 192.41 915 137.84 930 103.4 945 156.41 960 182.55 975 125.43 990 89.8 1005 145.66 1020 173.3 1035 113.46 1050 76.2 1065 134.07 1080 162.36 1095 98.95 1110 59.2 1125 122.34 1140 154.2 1155 89.09 1170 49">夏は観光客が来て、冬は帰っていきます。</p>
+</div>
+<div class="legend"><span>収入</span><span>支出</span></div>
+</div>
+<div class="chart" data-metric="residents">
+<svg viewBox="0 0 1200 420" aria-hidden="true" preserveAspectRatio="none"></svg>
+<input type="range" min="0" max="216" value="144" aria-label="住民" aria-valuetext="18年目 10,718">
+</div>
+<div class="interface">
+<div class="intro"><h3>市長の机</h3><p>予算、統計、条例。生きた街の上に、ひとつの画面で。</p></div>
+<figure class="film" data-film="desk" >
+<img src="../film/desk.webp" width="1280" height="720" alt="市長の机" loading="lazy">
+<figcaption><span class="sr">市長の机</span></figcaption>
+<div class="controls"><button class="film-toggle"><span><svg class="icon i-play" aria-hidden="true"><use href="#i-play"/></svg><span class="sr">再生</span></span><span><svg class="icon i-pause" aria-hidden="true"><use href="#i-pause"/></svg><span class="sr">一時停止</span></span></button><button class="film-large" aria-label="大画面で見る"><svg class="icon i-large" aria-hidden="true"><use href="#i-large"/></svg></button></div>
+</figure>
+</div>
+<div class="interface">
+<div class="intro"><h3>色で見る街</h3><p>交通、医療、学校、消防。足りない場所が地図でわかります。</p></div>
+<figure class="film" data-film="views" >
+<img src="../film/views.webp" width="1280" height="720" alt="色で見る街" loading="lazy">
+<figcaption><span class="sr">色で見る街</span></figcaption>
+<div class="controls"><button class="film-toggle"><span><svg class="icon i-play" aria-hidden="true"><use href="#i-play"/></svg><span class="sr">再生</span></span><span><svg class="icon i-pause" aria-hidden="true"><use href="#i-pause"/></svg><span class="sr">一時停止</span></span></button><button class="film-large" aria-label="大画面で見る"><svg class="icon i-large" aria-hidden="true"><use href="#i-large"/></svg></button></div>
+</figure>
+</div>
+</section>
+
+<section id="go">
+<div class="intro"><h2>世界が街にやってくる</h2><p>通りの上を走る電車、地下鉄、港、空港。</p></div>
+<div class="tabs" role="group" aria-label="世界が街にやってくる">
+<button data-tab="train" aria-pressed="true" class="is-on">電車</button>
+<button data-tab="port" aria-pressed="false">港</button>
+<button data-tab="air" aria-pressed="false">空港</button>
+</div>
+<div class="routes">
+<figure class="film is-on" data-film="train" data-tab="train">
+<img src="../film/train.webp" width="1280" height="720" alt="電車" loading="lazy">
+<figcaption><span class="sr">電車</span></figcaption>
+<div class="controls"><button class="film-toggle"><span><svg class="icon i-play" aria-hidden="true"><use href="#i-play"/></svg><span class="sr">再生</span></span><span><svg class="icon i-pause" aria-hidden="true"><use href="#i-pause"/></svg><span class="sr">一時停止</span></span></button><button class="film-large" aria-label="大画面で見る"><svg class="icon i-large" aria-hidden="true"><use href="#i-large"/></svg></button></div>
+</figure>
+<figure class="film" data-film="port" data-tab="port">
+<img src="../film/port.webp" width="1280" height="720" alt="港" loading="lazy">
+<figcaption><span class="sr">港</span></figcaption>
+<div class="controls"><button class="film-toggle"><span><svg class="icon i-play" aria-hidden="true"><use href="#i-play"/></svg><span class="sr">再生</span></span><span><svg class="icon i-pause" aria-hidden="true"><use href="#i-pause"/></svg><span class="sr">一時停止</span></span></button><button class="film-large" aria-label="大画面で見る"><svg class="icon i-large" aria-hidden="true"><use href="#i-large"/></svg></button></div>
+</figure>
+<figure class="film" data-film="air" data-tab="air">
+<img src="../film/air.webp" width="1280" height="720" alt="空港" loading="lazy">
+<figcaption><span class="sr">空港</span></figcaption>
+<div class="controls"><button class="film-toggle"><span><svg class="icon i-play" aria-hidden="true"><use href="#i-play"/></svg><span class="sr">再生</span></span><span><svg class="icon i-pause" aria-hidden="true"><use href="#i-pause"/></svg><span class="sr">一時停止</span></span></button><button class="film-large" aria-label="大画面で見る"><svg class="icon i-large" aria-hidden="true"><use href="#i-large"/></svg></button></div>
+</figure>
+</div>
+</section>
+<section id="services">
+<div class="intro"><h2>街に必要なすべて</h2><p>なくてもいいけれど、欲しいものも。タップすると値段が見られます。</p></div>
+<div class="tabs" role="group" aria-label="街に必要なすべて">
+<button data-filter="all" aria-pressed="true" class="is-on">すべて</button>
+<button data-filter="care" aria-pressed="false">医療・福祉</button>
+<button data-filter="learn" aria-pressed="false">教育</button>
+<button data-filter="safe" aria-pressed="false">安全</button>
+<button data-filter="fun" aria-pressed="false">娯楽</button>
+<button data-filter="net" aria-pressed="false">水道と電気</button>
+<button data-filter="move" aria-pressed="false">交通</button>
+</div>
+<div class="catalog">
+<div class="wall"><button data-card="ferriswheel" data-group="fun" aria-pressed="false"><img src="../img/card-ferriswheel.webp" width="440" height="220" loading="lazy" alt="観覧車"></button><button data-card="hospital" data-group="care" aria-pressed="false"><img src="../img/card-hospital.webp" width="440" height="220" loading="lazy" alt="病院"></button><button data-card="stadium" data-group="fun" aria-pressed="false"><img src="../img/card-stadium.webp" width="440" height="220" loading="lazy" alt="スタジアム"></button><button data-card="port" data-group="move" aria-pressed="false"><img src="../img/card-port.webp" width="440" height="220" loading="lazy" alt="港"></button><button data-card="park" data-group="fun" aria-pressed="false"><img src="../img/card-park.webp" width="440" height="220" loading="lazy" alt="公園"></button><button data-card="university" data-group="learn" aria-pressed="false"><img src="../img/card-university.webp" width="440" height="220" loading="lazy" alt="大学"></button><button data-card="windturbine" data-group="net" aria-pressed="false"><img src="../img/card-windturbine.webp" width="440" height="220" loading="lazy" alt="風車"></button><button data-card="airport" data-group="move" aria-pressed="false"><img src="../img/card-airport.webp" width="440" height="220" loading="lazy" alt="空港"></button><button data-card="firestation" data-group="safe" aria-pressed="false"><img src="../img/card-firestation.webp" width="440" height="220" loading="lazy" alt="消防署"></button><button data-card="waterpark" data-group="fun" aria-pressed="false"><img src="../img/card-waterpark.webp" width="440" height="220" loading="lazy" alt="ウォーターパーク"></button><button data-card="trainstation" data-group="move" aria-pressed="false"><img src="../img/card-trainstation.webp" width="440" height="220" loading="lazy" alt="鉄道駅"></button><button data-card="lighthouse" data-group="fun" aria-pressed="false"><img src="../img/card-lighthouse.webp" width="440" height="220" loading="lazy" alt="灯台"></button><button data-card="clinic" data-group="care" aria-pressed="false"><img src="../img/card-clinic.webp" width="440" height="220" loading="lazy" alt="診療所"></button><button data-card="emergencyunit" data-group="care" aria-pressed="false"><img src="../img/card-emergencyunit.webp" width="440" height="220" loading="lazy" alt="救急拠点"></button><button data-card="cityhall" data-group="care" aria-pressed="false"><img src="../img/card-cityhall.webp" width="440" height="220" loading="lazy" alt="市庁舎"></button><button data-card="cemetery" data-group="care" aria-pressed="false"><img src="../img/card-cemetery.webp" width="440" height="220" loading="lazy" alt="墓地"></button><button data-card="crematorium" data-group="care" aria-pressed="false"><img src="../img/card-crematorium.webp" width="440" height="220" loading="lazy" alt="火葬場"></button><button data-card="school" data-group="learn" aria-pressed="false"><img src="../img/card-school.webp" width="440" height="220" loading="lazy" alt="学校"></button><button data-card="nursery" data-group="learn" aria-pressed="false"><img src="../img/card-nursery.webp" width="440" height="220" loading="lazy" alt="保育園"></button><button data-card="technicalschool" data-group="learn" aria-pressed="false"><img src="../img/card-technicalschool.webp" width="440" height="220" loading="lazy" alt="専門学校"></button><button data-card="library" data-group="learn" aria-pressed="false"><img src="../img/card-library.webp" width="440" height="220" loading="lazy" alt="図書館"></button><button data-card="museum" data-group="learn" aria-pressed="false"><img src="../img/card-museum.webp" width="440" height="220" loading="lazy" alt="博物館"></button><button data-card="policestation" data-group="safe" aria-pressed="false"><img src="../img/card-policestation.webp" width="440" height="220" loading="lazy" alt="警察署"></button><button data-card="policepost" data-group="safe" aria-pressed="false"><img src="../img/card-policepost.webp" width="440" height="220" loading="lazy" alt="交番"></button><button data-card="lifeguardtower" data-group="safe" aria-pressed="false"><img src="../img/card-lifeguardtower.webp" width="440" height="220" loading="lazy" alt="ビーチ監視塔"></button><button data-card="funfair" data-group="fun" aria-pressed="false"><img src="../img/card-funfair.webp" width="440" height="220" loading="lazy" alt="遊園地"></button><button data-card="bandshell" data-group="fun" aria-pressed="false"><img src="../img/card-bandshell.webp" width="440" height="220" loading="lazy" alt="野外音楽堂"></button><button data-card="surfschool" data-group="fun" aria-pressed="false"><img src="../img/card-surfschool.webp" width="440" height="220" loading="lazy" alt="サーフィンスクール"></button><button data-card="skatepark" data-group="fun" aria-pressed="false"><img src="../img/card-skatepark.webp" width="440" height="220" loading="lazy" alt="スケートパーク"></button><button data-card="pier" data-group="fun" aria-pressed="false"><img src="../img/card-pier.webp" width="440" height="220" loading="lazy" alt="桟橋"></button><button data-card="balloonfield" data-group="fun" aria-pressed="false"><img src="../img/card-balloonfield.webp" width="440" height="220" loading="lazy" alt="熱気球発着場"></button><button data-card="market" data-group="fun" aria-pressed="false"><img src="../img/card-market.webp" width="440" height="220" loading="lazy" alt="市場"></button><button data-card="citysign" data-group="fun" aria-pressed="false"><img src="../img/card-citysign.webp" width="440" height="220" loading="lazy" alt="街の名前の看板"></button><button data-card="waterworks" data-group="net" aria-pressed="false"><img src="../img/card-waterworks.webp" width="440" height="220" loading="lazy" alt="浄水場"></button><button data-card="solarplant" data-group="net" aria-pressed="false"><img src="../img/card-solarplant.webp" width="440" height="220" loading="lazy" alt="太陽光発電所"></button><button data-card="gasplant" data-group="net" aria-pressed="false"><img src="../img/card-gasplant.webp" width="440" height="220" loading="lazy" alt="ガス火力発電所"></button><button data-card="riverintake" data-group="net" aria-pressed="false"><img src="../img/card-riverintake.webp" width="440" height="220" loading="lazy" alt="河川ポンプ"></button><button data-card="desalination" data-group="net" aria-pressed="false"><img src="../img/card-desalination.webp" width="440" height="220" loading="lazy" alt="淡水化プラント"></button><button data-card="sewageplant" data-group="net" aria-pressed="false"><img src="../img/card-sewageplant.webp" width="440" height="220" loading="lazy" alt="下水処理場"></button><button data-card="sewageoutfall" data-group="net" aria-pressed="false"><img src="../img/card-sewageoutfall.webp" width="440" height="220" loading="lazy" alt="下水放流口"></button><button data-card="recyclingcentre" data-group="net" aria-pressed="false"><img src="../img/card-recyclingcentre.webp" width="440" height="220" loading="lazy" alt="リサイクルセンター"></button><button data-card="landfill" data-group="net" aria-pressed="false"><img src="../img/card-landfill.webp" width="440" height="220" loading="lazy" alt="ごみ埋立地"></button><button data-card="incinerator" data-group="net" aria-pressed="false"><img src="../img/card-incinerator.webp" width="440" height="220" loading="lazy" alt="ごみ焼却場"></button><button data-card="metrostation" data-group="move" aria-pressed="false"><img src="../img/card-metrostation.webp" width="440" height="220" loading="lazy" alt="地下鉄駅"></button><button data-card="busgarage" data-group="move" aria-pressed="false"><img src="../img/card-busgarage.webp" width="440" height="220" loading="lazy" alt="バス車庫"></button></div>
+<article class="building is-open" aria-live="polite">
+<img src="../img/card-hospital.webp" width="440" height="220" loading="lazy" alt="">
+<h3>病院</h3>
+<dl>
+<div><dt>建設費</dt><dd>$420,000</dd></div>
+<div><dt>月あたり</dt><dd>$7,000</dd></div>
+<div><dt aria-label="雇用">雇用</dt><dd>24</dd></div>
+</dl>
+</article>
+</div>
+</section>
+<section id="soon">
+<div class="intro"><h2>ゲームのいま</h2><p>Seapolis は開発中です。まだダウンロードできません。</p></div>
+<div class="plans">
+<div><h3>すでにゲームにあるもの</h3>
+<ul><li><svg class="icon i-tick" aria-hidden="true"><use href="#i-tick"/></svg>動画で見たものすべて</li>
+<li><svg class="icon i-tick" aria-hidden="true"><use href="#i-tick"/></svg>41の目標、16の条例、4年ごとの選挙</li>
+<li><svg class="icon i-tick" aria-hidden="true"><use href="#i-tick"/></svg>選挙も請求書もない自由モード</li>
+<li><svg class="icon i-tick" aria-hidden="true"><use href="#i-tick"/></svg>英語とブラジルポルトガル語</li></ul></div>
+<div><h3>これから</h3>
+<ul><li><svg class="icon i-right" aria-hidden="true"><use href="#i-right"/></svg>遊びながら学べるはじまり</li>
+<li><svg class="icon i-right" aria-hidden="true"><use href="#i-right"/></svg>自分で引くバス路線</li>
+<li><svg class="icon i-right" aria-hidden="true"><use href="#i-right"/></svg>サービスの勤務交代と、期限のある工事</li>
+<li><svg class="icon i-right" aria-hidden="true"><use href="#i-right"/></svg>普通のスマホでも軽快に、そのあとストアへ</li></ul></div>
+</div>
+</section>
+<section id="faq">
+<h2>よくある質問</h2>
+<div>
+<details><summary>いつ遊べますか？</summary><p>日程はまだ決まっていません。ここで見られるのは、今のゲームそのままの姿です。</p></details>
+<details><summary>どの環境で動きますか？</summary><p>WindowsとAndroidです。</p></details>
+<details><summary>ネット接続やアカウントは必要ですか？</summary><p>いいえ。オフラインで遊べますし、登録も不要です。</p></details>
+<details><summary>街づくりゲームは初めてですが、向いていますか？</summary><p>はい。ワンクリックで街区に家や店や広場が並び、そのまま街にまかせることもできます。</p></details>
+<details><summary>全部自分で管理したい場合は？</summary><p>33種類の道路、車線、信号、税金、予算、条例、都市計画、選挙、そして本当に流れる水。</p></details>
+<details><summary>お金の管理や選挙なしのモードはありますか？</summary><p>はい、フリーモードがあります。難易度も3段階です。</p></details>
+<details><summary>ゲームは何語に対応していますか？</summary><p>現在は英語とブラジルポルトガル語です。今のところ、このサイトのほうが対応言語が多くなっています。</p></details>
+</div>
+</section>
+<section id="end">
+<img src="../film/dusk.webp" width="1280" height="720" loading="lazy" alt="Seapolis">
+<div class="pitch">
+<svg class="icon i-sun" aria-hidden="true"><use href="#i-sun"/></svg>
+<h2>砂浜が待っています</h2><p>はじまりは、一本の道。</p>
+<a class="cta" href="#hero"><svg class="icon i-again" aria-hidden="true"><use href="#i-again"/></svg>もう一度見る</a>
+</div>
+</section>
+</main>
+<footer>
+<div><a class="logo" href="#hero"><img src="../brand/seapolis-line.webp" width="900" height="302" alt="Seapolis" loading="lazy"></a><p>Praia Mar Devのゲーム</p></div>
+<div><h3>ゲーム</h3><a href="#life">住民</a>
+<a href="#play">遊び方</a>
+<a href="#eras">時代</a>
+<a href="#rule">グラフ</a></div>
+<div><h3>その他</h3><a href="#services">建物</a>
+<a href="#faq">よくある質問</a>
+<details><summary>クレジット<svg class="icon i-down" aria-hidden="true"><use href="#i-down"/></svg></summary><p>フォント：Barlow（Jeremy Tribby、SIL Open Font License）</p><p lang="en">3D models: Yi Tsung Lee, Comrade1280, Daniel Zhabotinsky, danilloribeiro, Joseph AYYAD, Henry S, Mily, anru97580, GerardoA400, Pia Heugel, WildMesh 3D, mousebear3, Animal Animator (<a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener">CC BY 4.0</a>, changed). Microsoft Rocketbox (MIT).</p></details>
+</div>
+<div class="languages"><h3>言語</h3><a lang="en" hreflang="en" href=".././">English</a><a lang="pt-BR" hreflang="pt-BR" href="../pt-br/">Português</a><a lang="es" hreflang="es" href="../es/">Español</a><a lang="fr" hreflang="fr" href="../fr/">Français</a><a lang="de" hreflang="de" href="../de/">Deutsch</a><a lang="it" hreflang="it" href="../it/">Italiano</a><a lang="ja" hreflang="ja" href="../ja/" aria-current=page>日本語</a><a lang="zh-Hans" hreflang="zh-Hans" href="../zh/">简体中文</a></div>
+<div class="bottom"><p>このページはクッキーを使わず、データも求めません。訪問数は個人を特定せずに数えています。</p><a href="#hero">ページ上部へ<svg class="icon i-up" aria-hidden="true"><use href="#i-up"/></svg></a></div>
+</footer>
+<dialog class="theatre" aria-labelledby="caption">
+<div class="screen"></div>
+<div class="bar"><p id="caption">砂浜から、摩天楼へ</p>
+<form method="dialog"><button aria-label="閉じる"><svg class="icon i-close" aria-hidden="true"><use href="#i-close"/></svg></button></form></div>
+</dialog>
+<!-- Preview states only. Replace with the game site's controller. -->
+<script>window.SITE={"lang":"ja","base":"../","own":[],"own_dir":"None/","t":{"hero.phrase":"砂浜から、摩天楼へ","video.play":"再生","video.pause":"一時停止","video.large":"大画面で見る","video.close":"閉じる","rule.residents":"住民","rule.money":"収入と支出","rule.approval":"支持率","rule.traffic":"交通","rule.visitors":"来訪者","rule.year":"{0}年目"},"says":["靴下をくわえた茶色い犬を見たら、その靴下は私のです。犬も私のです。","祖母がまたドミノで勝ちました。市は祖母にお金を借りるといいです。","週末だけのつもりで{2}に来ました。3年前の話です。","首都へ引っ越すつもりでした。それから窓の外を見ました。","ビーチを走りました。いえ、歩きました。いえ、座りました。","ベッドで海の音が聞こえます。夫よりいびきが静かです。","ビーチのみんなが夕日に拍手しました。アンコールはありませんでした。","知らない者どうしが、ひとつのパラソルで夕日を見ていました。もう結婚式の計画をしています。","観光客にビーチへの道を聞かれました。そこはビーチでした。","観覧車のてっぺんで5分止まりました。もう一度止まりたくて、また払いました。","私のサーフィンの先生は8歳で、とても厳しいです。","レモンを1個買いに市場へ。袋を11個持って帰りました。","キオスクでパイを頼みました。カモメが半分頼みました。","娘に7かける8を聞かれました。市長、先生が必要です。急いで。","公園でリスにサンドイッチを取られました。今週いちばんの日です。","公園のおじいさんたちは、火曜から同じ勝負を続けています。","バスが時間どおりに来ました。心の準備ができていませんでした。","私の番号は214。今呼ばれているのは9番です。","うちのビルには公園より木があります。管理人はツグミです。","「猛犬注意」の看板を出したら、看板を盗まれました。"],"steps":{"pull":[0,3.6,7.2],"draw":[0,2.4,10],"fill":[0,2.2,4.8],"person":[0,3,6,9]},"chart":{"residents":[0,31,70,123,169,199,257,273,323,383,424,491,541,620,636,672,713,724,774,824,847,850,863,1161,1195,1226,1246,1269,1361,1395,1459,1499,1538,1688,1723,1760,1785,1806,1857,1873,1887,1934,1955,1910,2294,2257,2395,2467,2631,2655,2662,2664,2858,2849,2958,2982,3009,3176,3215,3123,3553,3706,3724,3701,3844,3560,4081,4020,4079,4255,4150,4239,4408,4560,4454,4454,4463,4453,4487,4490,4492,4492,4137,4653,4926,5037,5059,5063,5063,5067,5071,5078,5189,5377,5411,5328,5450,5454,5466,5496,5690,5635,5642,5693,5797,5837,5861,6000,6025,5845,6122,5853,5980,6101,6108,6102,6013,6185,6199,6215,7021,7016,7099,7478,7477,7439,7549,7549,7538,7490,7641,7437,7598,7517,7777,7824,7827,7868,7884,7690,7851,7970,8064,8220,7983,8302,8151,8370,8392,8374,8405,8408,8456,8632,8628,8632,8642,8546,8675,8617,8696,8702,8728,8865,9088,9112,9122,9128,9128,9134,9121,9221,9127,9691,9572,9712,9637,9837,9880,9898,9898,9897,9908,9834,9972,9946,9967,10079,9953,10082,10205,10055,10059,10046,10314,10324,10321,10324,10327,10348,10302,10389,10318,10400,10405,10466,10478,10482,10756,10615,10625,10759,10759,10666,10685,10718],"income":[0,978,1466,2128,2704,3868,4712,5872,6528,7315,8179,9040,9740,10873,11035,11446,11956,12148,12838,13667,14084,14401,14557,18449,18889,19424,28468,28721,30105,30746,31629,32016,32661,34607,35182,35999,36428,36493,37191,37289,37374,38037,38243,38243,43430,43007,45004,46120,39395,50000,51657,50864,57241,58567,59979,60144,61050,64198,65900,66541,73240,73902,75252,73266,80563,76121,82300,81000,82573,85625,85997,88432,91775,92549,89187,87900,87067,87338,87995,87873,88713,93376,94001,103739,107804,105999,103775,101828,100602,102265,101921,105466,108751,107902,117307,119212,121106,118126,115317,110088,116581,117492,116498,115756,119205,120795,123832,124979,130564,124916,125743,120261,121561,121938,134086,133591,133633,137118,134172,136844,147395,144877,143276,146253,145773,147260,142161,149755,156694,157169,162955,163765,169126,164437,165014,161918,160739,164062,164467,161588,164736,167465,171592,176833,173905,175171,170205,170820,169869,170096,171577,171224,172953,176449,178074,180365,180994,177224,176144,173418,183328,188889,189104,190621,191258,192283,195158,198162,198480,195759,192496,191998,189642,198613,196639,198201,198364,201940,205874,209284,209425,206544,203749,200621,201122,202496,202472,203460,201286,204111,208301,211127,223313,218904,219277,216624,214911,216829,216272,215617,216357,213279,216365,226975,232355,229707,226139,218021,219972,220875,220280,221593,223441,230438,235275,240397],"spending":[1387,1387,1387,1387,1630,1630,1750,1750,1750,9570,9570,9570,9570,9570,9755,21655,21655,21655,21655,21655,30338,30338,30338,30338,30584,30584,30584,30584,30584,30759,30759,30759,30759,32025,32025,32025,32025,32025,32025,32200,39000,45800,45800,45800,45800,45800,45800,45800,45800,52837,52837,52837,52837,52837,52837,53012,53012,53012,53012,53012,53012,54287,54533,54533,54533,54533,54533,54533,54708,54708,54708,54708,54708,54708,62486,62486,62486,62486,62486,62486,62486,62486,62732,64602,64602,64602,64602,64602,64602,64838,64838,64838,64838,64838,64838,64838,64959,64959,64959,64959,64959,64959,64959,64959,72736,72736,72736,72736,72736,72736,72736,71043,72913,72913,72913,72913,72913,72913,78259,83359,83359,83359,83359,83359,83359,83359,83359,83359,83479,83479,83479,83479,83479,83479,83479,83479,92162,92162,93437,93437,93437,93437,93437,93437,93437,93437,93437,93437,93437,93437,93614,99778,99778,99778,99778,99778,101779,101779,101779,101779,103470,105471,107472,107472,107472,100820,100820,100820,100820,100820,102016,102016,102016,102016,102016,102016,102016,102016,102016,102016,107291,107291,107291,107291,107291,107291,107291,107291,107291,107291,107291,107291,107537,107537,107537,107537,107537,107537,107537,107537,107537,107537,107537,114512,114512,114512,114512,114512,114512,114512,114512,114512,114512,114512,114512,114512],"approval":[100,93,93,94,94,71,74,74,73,72,72,73,73,71,71,70,68,68,70,74,76,78,76,78,80,80,80,80,80,80,79,78,78,76,81,81,80,80,80,80,79,80,76,76,80,80,80,80,70,70,89,89,92,91,92,92,92,89,90,90,88,88,91,90,90,88,86,87,86,85,85,85,84,84,80,87,90,89,89,88,87,87,88,85,86,85,85,85,85,84,85,85,83,83,83,82,83,83,82,82,82,82,82,82,82,85,85,86,85,86,85,86,84,86,85,85,85,85,85,88,86,87,88,87,87,87,87,87,87,86,87,88,88,87,85,86,87,85,87,89,89,88,88,91,92,91,92,91,90,89,89,88,88,87,88,85,86,87,86,86,83,83,90,89,88,88,88,88,89,89,89,88,89,88,90,89,89,87,82,84,84,85,83,84,85,84,84,84,81,82,80,82,83,82,84,83,84,83,81,80,80,80,78,80,81,79,80,79,80,83,83,80,81,81,80,80],"traffic":[100,100,100,87,87,88,89,87,88,88,87,87,87,87,87,88,88,88,88,87,87,87,87,87,87,88,87,87,87,87,86,86,86,86,87,86,86,86,86,85,83,84,85,84,83,81,82,83,83,83,83,82,82,82,81,80,82,81,81,82,83,82,79,78,77,77,80,75,76,81,82,79,77,76,78,86,81,76,75,74,71,75,77,76,75,76,76,75,77,77,77,74,73,73,74,71,73,75,73,74,76,72,74,71,71,70,71,74,76,78,78,78,78,77,77,76,77,79,79,78,76,74,75,76,73,69,69,71,73,73,71,75,74,68,67,70,72,72,70,69,67,68,67,84,78,73,71,70,68,63,61,63,60,63,62,57,60,62,62,60,63,68,68,63,63,63,65,62,64,66,65,62,66,64,64,65,63,58,51,56,59,60,56,53,53,52,52,54,51,51,51,54,55,56,56,54,56,56,55,54,53,52,51,55,56,50,50,50,50,53,53,49,49,51,47,47],"visitors":[0,0,0,0,0,3,9,13,21,30,46,52,59,72,62,52,52,66,68,99,124,142,128,171,187,159,136,110,97,119,124,120,136,154,213,280,285,234,184,142,118,138,124,128,178,205,258,313,309,600,971,860,784,1038,1050,1016,1145,1368,1720,2155,2396,2067,2323,1961,1704,1434,1349,1236,1425,1644,2100,2464,2755,2441,1919,1648,1352,1502,1513,1481,1681,1893,3187,4049,4212,3426,2753,2240,1926,2345,2239,2141,2418,2761,3535,4301,4384,3607,2848,2345,2072,2499,2213,2061,2349,2645,3367,4139,4238,3383,2716,2148,1959,2523,2458,2351,2647,2989,3278,3912,4067,3388,2703,2236,2140,2619,2568,2432,2689,2981,3939,4825,4342,3423,2738,1785,1457,2202,2230,2130,2405,2723,3497,4324,4358,3635,2862,2301,1987,2391,2301,2201,2490,2822,3252,3843,3956,3297,2606,2093,1789,3196,3168,3040,2488,2674,3379,4130,4212,3495,2700,2252,1965,2425,2374,2252,2534,2876,3693,4498,4534,3737,2960,2395,2082,2517,2460,2338,2555,2866,3562,4397,4443,4858,4046,3333,2904,3386,3233,2998,3335,3629,4636,5744,5815,4883,3930,3209,2831,3530,3346,3253,3735,4204,5384,6591]},"cards":{"clinic":[90000,6000,24],"hospital":[620000,38000,260],"emergencyunit":[230000,15000,90],"cityhall":[240000,9000,60],"cemetery":[85000,2400,9],"crematorium":[260000,8000,18],"school":[160000,10000,45],"nursery":[75000,5000,22],"technicalschool":[290000,17000,75],"library":[210000,9000,26],"university":[1150000,56000,420],"museum":[540000,11000,60],"firestation":[140000,8000,30],"policestation":[120000,8000,35],"policepost":[34000,2600,8],"lifeguardtower":[14000,900,4],"park":[45000,1200,4],"ferriswheel":[420000,7000,24],"stadium":[2300000,32000,210],"waterpark":[780000,19000,95],"funfair":[690000,16000,80],"bandshell":[230000,6000,20],"surfschool":[48000,2000,8],"skatepark":[65000,1400,3],"pier":[380000,6500,22],"balloonfield":[190000,4200,14],"lighthouse":[170000,1800,5],"market":[280000,5200,40],"citysign":[26000,400,1],"waterworks":[180000,7000,18],"windturbine":[70000,1500,2],"solarplant":[95000,2200,6],"gasplant":[420000,27000,60],"riverintake":[75000,3000,8],"desalination":[380000,20000,26],"sewageplant":[210000,8000,20],"sewageoutfall":[30000,800,2],"recyclingcentre":[130000,8000,28],"landfill":[60000,3000,12],"incinerator":[380000,17000,45],"trainstation":[240000,8500,26],"metrostation":[520000,14000,34],"busgarage":[150000,9000,42],"port":[980000,21000,180],"airport":[2600000,46000,420]}}</script><script src="../js/site.js"></script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "d696d69dba3743ba9cdd45cf48d36708"}'></script>
+</body>
+</html>
