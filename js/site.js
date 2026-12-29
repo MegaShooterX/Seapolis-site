@@ -116,8 +116,10 @@
   }
   function choose(box, pick) { var all = $$("button", box); all.forEach(function (b, i) { b.addEventListener("click", function () { set(i); pick(i, b); }); }); function set(i) { all.forEach(function (b, k) { b.setAttribute("aria-pressed", k === i); }); } return set; }
 
-  // dawn: the painting opens and the game is there
+  // the cover: the full beach, that opens on the morning when the day begins
   var cover = $(".cover"), hail = $("#dawn .words");
+  film(".cover .film").wanted = function () { return by.dawn.inner < .86; };
+  film("#dawn .stage > .film").wanted = function () { return by.dawn.inner > .2; };
   acts.dawn = function (s) {
     var q = s.inner, out = clamp((q - .25) / .6, 0, 1);
     cover.style.opacity = 1 - out; cover.style.visibility = out >= 1 ? "hidden" : "";
