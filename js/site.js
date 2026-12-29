@@ -24,6 +24,8 @@
     };
     f.go = function () { if (f.playing || f.hand || !moving) return; f.playing = true; var p = f.load().play(); if (p) p.catch(function () { f.playing = false; }); };
     f.halt = function () { if (!f.playing) return; f.playing = false; f.video.pause(); };
+    // a browser holds only a few large films at once: the ones left behind are let go, and the picture under them stays
+    f.drop = function () { var v = f.video; if (!v) return; v.pause(); f.playing = false; f.video = null; v.remove(); v.removeAttribute("src"); v.load(); };
     // the scroll asks for a moment; the film goes there as fast as it can, and smoothly
     f.seek = function (dt) {
       var v = f.video;
@@ -51,6 +53,7 @@
       s.covered = next ? clamp(1 - (next.top - y) / H, 0, 1) : clamp((y - (s.top + s.high - H)) / H, 0, 1);
       s.seen = s.enter > .001 && s.covered < .97;
       s.near = top < H * 2.2 && s.covered < 1;
+      s.far = top > H * 3 || top + s.high < -H * .5;
     });
   }
   function size() { scenes.forEach(function (s) { var r = s.el.getBoundingClientRect(); s.top = r.top + scrollY; s.high = r.height; }); draw(); }
@@ -73,7 +76,8 @@
       if (wash) { var e = Math.min(1, (1 - s.enter) * 3.2); s.stage.style.setProperty("--edge", (e * 34).toFixed(1) + "%"); el.style.setProperty("--foam", (Math.min(1, s.enter * 5) * Math.min(1, (1 - s.enter) * 3)).toFixed(3)); }
       var inside = s.enter > .62 && s.covered < .55;
       if (inside !== s.inside) { s.inside = inside; s.stage.classList.toggle("is-in", inside); }
-      if (s.near && !s.warm) { s.warm = true; s.films.forEach(function (f) { if (!f.el.closest(".opening") || f.el.offsetParent) if (!f.hand || f.el.classList.contains("is-on") || f.el.classList.contains("era")) f.load(); }); }
+      if (s.far && s.warm) { s.warm = false; s.films.forEach(function (f) { f.drop(); }); }
+      if (s.near && !s.warm) { s.warm = true; s.films.forEach(function (f) { if (!f.el.closest(".opening") || f.el.offsetParent) if (f.el.classList.contains("is-on") || f.el.classList.contains("era") || !f.hand && !f.el.classList.contains("one")) f.load(); }); }
     });
     tell(h);
     body.classList.toggle("deep", deep.getBoundingClientRect().top < innerHeight * .3);
@@ -299,14 +303,15 @@
     };
   })();
 
-  // who comes from far
-  (function () {
-    var box = $("#go"), all = $$(".one", box).map(function (e) { return e.film; }), n = 0, held = 0, set = choose($(".picks", box), function (i) { pick(i); held = 1e9; });
-    function pick(i) { n = i; all.forEach(function (f, k) { f.el.classList.toggle("is-on", k === i); }); set(i); all[(i + 1) % 3].load(); }
+  // where a city is born, and who comes from far: one film at a time, with the scroll, the names or the hand
+  ["lands", "go"].forEach(function (id) {
+    var box = $("#" + id), all = $$(".one", box).map(function (e) { return e.film; }), n = 0, held = 0, rest, set = choose($(".picks", box), function (i) { pick(i); held = 1e9; });
+    function pick(i) { n = i; all.forEach(function (f, k) { f.el.classList.toggle("is-on", k === i); }); set(i); all[(i + 1) % all.length].load(); clearTimeout(rest);
+      rest = setTimeout(function () { all.forEach(function (f, k) { if (k !== n && k !== (n + 1) % all.length) f.drop(); }); }, 1200); }
     all.forEach(function (f, i) { f.wanted = function () { return i === n; }; });
-    acts.go = function (s, dt) { held -= dt; if (held > 0 || !moving) return; var i = Math.min(2, Math.floor(s.inner * 3)); if (i !== n) pick(i); };
-    drag(by.go.stage, function () { }, function (d) { if (Math.abs(d) > .06) { pick((n + (d < 0 ? 1 : 2)) % 3); held = 1e9; } });
-  })();
+    acts[id] = function (s, dt) { held -= dt; if (held > 0 || !moving) return; var i = Math.min(all.length - 1, Math.floor(s.inner * all.length)); if (i !== n) pick(i); };
+    drag(by[id].stage, function () { }, function (d) { if (Math.abs(d) > .06) { pick((n + (d < 0 ? 1 : all.length - 1)) % all.length); held = 1e9; } });
+  });
 
   // the shelf of buildings goes with the hand
   (function () {
@@ -319,7 +324,7 @@
 
   // ---- sound: each hour has its own
   var ears = $(".ears"), note = $("#note"), loud = false, songs = {};
-  var heard = { dawn: "sea", life: "street", play: "birds", tower: "works", wall: "sea", eras: "street", rule: "fire", go: "evening", night: "party" };
+  var heard = { dawn: "sea", lands: "birds", life: "street", play: "birds", tower: "works", wall: "sea", eras: "street", rule: "fire", go: "evening", night: "party" };
   function hearing() {
     var want = loud && current ? heard[current.id] : null;
     if (want && !songs[want]) { var a = songs[want] = new Audio(S.base + "sound/" + want + ".m4a"); a.loop = true; a.volume = 0; }

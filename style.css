@@ -176,6 +176,10 @@ h1,h2,.line,.count,.opened p{font:italic 900 clamp(38px,7vw,116px)/.96 var(--tit
 #night .words{top:auto;bottom:16vh}
 #night h2{font-size:clamp(34px,5.4vw,92px)}
 #night .stage::after{content:"";position:absolute;inset:auto 0 0;height:50%;background:linear-gradient(#041a3000,var(--deep));z-index:2;pointer-events:none}
+/* the land is at the top, so the words are below */
+#lands .words{top:auto;bottom:calc(92px + env(safe-area-inset-bottom))}
+#lands .stage::before{height:20%;opacity:.8}
+#lands .stage::after{height:52%}
 #deep{position:relative;z-index:20;background:var(--deep);padding:3vh var(--side) 40px}
 #deep h2{font-size:clamp(34px,4.6vw,76px);margin-bottom:.3em}
 #deep section{margin-bottom:clamp(80px,14vh,150px)}
@@ -201,6 +205,7 @@ footer summary{display:inline-block;font:600 15px Source,sans-serif;padding:12px
 h1,h2,.line,.opened p{font-size:clamp(35px,10.6vw,76px)}
 .step{margin-left:auto;margin-right:auto}
 .stage::before{background:linear-gradient(#04223cd9,#04223c00)}
+#lands .words{bottom:calc(122px + env(safe-area-inset-bottom))}
 #dawn .words{width:auto;left:16px;right:16px;top:14vh;bottom:auto}#dawn .line{font-size:clamp(20px,6.1vw,50px)}
 .cover .film :is(img,video){object-position:52% 50%}#dawn .stage>.film :is(img,video){object-position:26% 50%}
 .film img,.film video{object-position:var(--fx,50%) 50%}
