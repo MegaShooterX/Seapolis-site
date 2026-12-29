@@ -90,7 +90,7 @@ h1,h2,.line,.count,.opened p{font:italic 900 clamp(38px,7vw,116px)/.96 var(--tit
 .cover{position:absolute;inset:-4%;z-index:1;will-change:transform,opacity}.cover .film :is(img,video){object-position:60% 50%}
 #dawn .words{top:auto;bottom:15vh;right:auto;width:min(47vw,900px);text-align:center;z-index:5}
 #dawn h1 img{width:100%;height:auto;filter:drop-shadow(0 14px 40px #02101f8c)}
-#dawn .line{font-size:clamp(26px,4vw,66px);margin-top:.35em;text-shadow:0 0 3px #04283f,0 0 3px #04283f,0 2px 5px #04283f,0 4px 26px #04283fcc}
+#dawn .line{font-size:clamp(24px,3.15vw,54px);margin-top:.35em;text-shadow:0 0 3px #04283f,0 0 3px #04283f,0 2px 5px #04283f,0 4px 26px #04283fcc}
 #dawn .stage::before{display:none}
 
 /* people */
@@ -201,7 +201,7 @@ footer summary{display:inline-block;font:600 15px Source,sans-serif;padding:12px
 h1,h2,.line,.opened p{font-size:clamp(35px,10.6vw,76px)}
 .step{margin-left:auto;margin-right:auto}
 .stage::before{background:linear-gradient(#04223cd9,#04223c00)}
-#dawn .words{width:auto;left:16px;right:16px;top:14vh;bottom:auto}#dawn .line{font-size:clamp(25px,7.4vw,58px)}
+#dawn .words{width:auto;left:16px;right:16px;top:14vh;bottom:auto}#dawn .line{font-size:clamp(20px,6.1vw,50px)}
 .cover .film :is(img,video){object-position:52% 50%}#dawn .stage>.film :is(img,video){object-position:26% 50%}
 .film img,.film video{object-position:var(--fx,50%) 50%}
 .logo{display:none}.clock{width:180px;margin-left:-90px;top:12px}.clock svg{height:26px}.clock time{top:16px}
