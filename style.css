@@ -116,10 +116,11 @@ h1,h2,.line,.count,.opened p{font:italic 900 clamp(38px,7vw,116px)/.96 var(--tit
 .asking .hint{opacity:0}
 
 /* playing: the bar of the game is at the foot of the film, so the choices stay beside it */
-#play .stage::before{height:100%;background:linear-gradient(#04223ce0,#04223c70 13%,#04223c00 34%),linear-gradient(90deg,#04223ca8,#04223c00 38%)}
-#play .stage::after{display:none}
-#play .picks{bottom:auto;top:46%;flex-direction:column;align-items:flex-start;right:auto}
-#play h2{font-size:clamp(35px,5vw,84px)}
+:is(#play,#link) .stage::before{height:100%;background:linear-gradient(#04223ce0,#04223c70 13%,#04223c00 34%),linear-gradient(90deg,#04223ca8,#04223c00 38%)}
+:is(#play,#link) .stage::after{display:none}
+:is(#play,#link) .picks{bottom:auto;top:41%;flex-direction:column;align-items:flex-start;right:auto}
+@media(orientation:landscape){#play .picks button{min-height:42px}}
+:is(#play,#link) h2{font-size:clamp(35px,5vw,84px)}
 
 /* the tower */
 .count{position:absolute;z-index:4;right:var(--side);bottom:12vh;font-size:clamp(34px,5.4vw,88px);text-shadow:0 0 .5em #04182a99}
@@ -177,9 +178,9 @@ h1,h2,.line,.count,.opened p{font:italic 900 clamp(38px,7vw,116px)/.96 var(--tit
 #night h2{font-size:clamp(34px,5.4vw,92px)}
 #night .stage::after{content:"";position:absolute;inset:auto 0 0;height:50%;background:linear-gradient(#041a3000,var(--deep));z-index:2;pointer-events:none}
 /* the land is at the top, so the words are below */
-#lands .words{top:auto;bottom:calc(92px + env(safe-area-inset-bottom))}
-#lands .stage::before{height:20%;opacity:.8}
-#lands .stage::after{height:52%}
+:is(#lands,#raw,#fame) .words{top:auto;bottom:calc(92px + env(safe-area-inset-bottom))}
+:is(#lands,#raw,#fame) .stage::before{height:20%;opacity:.8}
+:is(#lands,#raw,#fame) .stage::after{height:52%}
 #deep{position:relative;z-index:20;background:var(--deep);padding:3vh var(--side) 40px}
 #deep h2{font-size:clamp(34px,4.6vw,76px);margin-bottom:.3em}
 #deep section{margin-bottom:clamp(80px,14vh,150px)}
@@ -205,7 +206,7 @@ footer summary{display:inline-block;font:600 15px Source,sans-serif;padding:12px
 h1,h2,.line,.opened p{font-size:clamp(35px,10.6vw,76px)}
 .step{margin-left:auto;margin-right:auto}
 .stage::before{background:linear-gradient(#04223cd9,#04223c00)}
-#lands .words{bottom:calc(122px + env(safe-area-inset-bottom))}
+:is(#lands,#raw,#fame) .words{bottom:calc(122px + env(safe-area-inset-bottom))}
 #dawn .words{width:auto;left:16px;right:16px;top:14vh;bottom:auto}#dawn .line{font-size:clamp(20px,6.1vw,50px)}
 .cover .film :is(img,video){object-position:52% 50%}#dawn .stage>.film :is(img,video){object-position:26% 50%}
 .film img,.film video{object-position:var(--fx,50%) 50%}
@@ -219,8 +220,9 @@ h1,h2,.line,.opened p{font-size:clamp(35px,10.6vw,76px)}
 #soon{grid-template-columns:minmax(0,1fr)}
 .opened p{bottom:96px;max-width:none;right:var(--side)}
 .chart{bottom:calc(120px + env(safe-area-inset-bottom));height:30vh}
-#play .picks{top:clamp(214px,30vh,300px);flex-direction:row;right:var(--side)}
-#play .stage::before{background:linear-gradient(#04223ce0,#04223c90 36%,#04223c00 54%)}
+:is(#play,#link) .picks{top:clamp(214px,30vh,300px);flex-direction:row;right:var(--side)}
+#link .picks{top:clamp(262px,37vh,340px)}
+:is(#play,#link) .stage::before{background:linear-gradient(#04223ce0,#04223c90 36%,#04223c00 54%)}
 .count{right:0;left:0;text-align:center;bottom:9vh}.count::after{width:4em;margin-inline:auto}
 .shelf figure{flex-basis:62vw}
 }

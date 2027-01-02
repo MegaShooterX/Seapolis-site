@@ -208,25 +208,25 @@
       f.want = clamp(q + s.pull, 0, 1); f.seek(dt); return f;
     };
   }
-  (function () {
-    var box = $("#play"), one = film(".is-on", box), step = $(".step", box), title = $("h2", box), told, move = moved("play", function () { return one; });
+  ["play", "link"].forEach(function (id) {
+    var box = $("#" + id), one = film(".is-on", box), step = $(".step", box), title = $("h2", box), told, move = moved(id, function () { return one; });
     choose($(".picks", box), function (i, b) {
-      var next = film('[data-film="' + b.dataset.play + '"]', box); if (next === one) return;
-      one.el.classList.remove("is-on"); one = next; one.load(); one.t = 0; one.el.classList.add("is-on"); by.play.auto = 1; by.play.pull = -by.play.inner;
-      title.textContent = S.t["play." + one.name + ".title"]; told = null;
+      var next = film('[data-film="' + b.dataset[id] + '"]', box); if (next === one) return;
+      one.el.classList.remove("is-on"); one = next; one.load(); one.t = 0; one.el.classList.add("is-on"); by[id].auto = 1; by[id].pull = -by[id].inner;
+      title.textContent = S.t[id + "." + one.name + ".title"]; told = null;
     });
-    drag(by.play.stage, function () { by.play.auto = 0; });
-    acts.play = function (s, dt) {
+    drag(by[id].stage, function () { by[id].auto = 0; });
+    acts[id] = function (s, dt) {
       // just chosen: it shows itself once
       if (s.auto && moving && one.video && one.video.duration) { s.pull = Math.min(1, s.pull + dt / one.video.duration * 1.15); if (s.pull + s.inner >= 1) s.auto = 0; }
       move(s, dt);
       var at = S.steps[one.name], n = 0, now = one.t * ((one.video && one.video.duration) || 1);
       while (at && n + 1 < at.length && now >= at[n + 1]) n++;
-      var says = at ? S.t["play." + one.name + "." + (n + 1)] : S.t["alone.text"];
+      var says = at ? S.t[id + "." + one.name + "." + (n + 1)] : S.t["alone.text"];
       if (says !== told) { told = says; step.textContent = says; }
     };
-    addEventListener("scroll", function () { by.play.auto = 0; }, { passive: true });
-  })();
+    addEventListener("scroll", function () { by[id].auto = 0; }, { passive: true });
+  });
   (function () {
     var f = film("#tower .film"), move = moved("tower", function () { return f; }), count = $(".count"), n = -1, T = S.tower;
     acts.tower = function (s, dt) {
@@ -304,7 +304,7 @@
   })();
 
   // where a city is born, and who comes from far: one film at a time, with the scroll, the names or the hand
-  ["lands", "go"].forEach(function (id) {
+  ["lands", "raw", "go", "fame"].forEach(function (id) {
     var box = $("#" + id), all = $$(".one", box).map(function (e) { return e.film; }), n = 0, held = 0, rest, set = choose($(".picks", box), function (i) { pick(i); held = 1e9; });
     function pick(i) { n = i; all.forEach(function (f, k) { f.el.classList.toggle("is-on", k === i); }); set(i); all[(i + 1) % all.length].load(); clearTimeout(rest);
       rest = setTimeout(function () { all.forEach(function (f, k) { if (k !== n && k !== (n + 1) % all.length) f.drop(); }); }, 1200); }
@@ -324,7 +324,7 @@
 
   // ---- sound: each hour has its own
   var ears = $(".ears"), note = $("#note"), loud = false, songs = {};
-  var heard = { dawn: "sea", lands: "birds", life: "street", play: "birds", tower: "works", wall: "sea", eras: "street", rule: "fire", go: "evening", night: "party" };
+  var heard = { dawn: "sea", lands: "birds", life: "street", play: "birds", raw: "works", tower: "works", wall: "sea", link: "street", eras: "street", rule: "fire", go: "evening", fame: "evening", night: "party" };
   function hearing() {
     var want = loud && current ? heard[current.id] : null;
     if (want && !songs[want]) { var a = songs[want] = new Audio(S.base + "sound/" + want + ".m4a"); a.loop = true; a.volume = 0; }
